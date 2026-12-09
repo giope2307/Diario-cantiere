@@ -99,18 +99,10 @@ header.top-bar{background:var(--slate);color:var(--white);border-bottom:3px soli
 .rcp input{width:20px;height:20px;margin-top:1px;flex-shrink:0}
 .rcp small{display:block;font-weight:600;color:var(--slate-muted);word-break:break-all}
 .rcp.off{opacity:.6}
-/* iPhone: campi data/ora e colonne che non devono sbordare */
-.row2>*,.row4>*{min-width:0}
-.inp,.sel{box-sizing:border-box;max-width:100%;min-width:0;min-height:44px}
-input[type=date].inp,input[type=time].inp{-webkit-appearance:none;appearance:none;display:block;width:100%;line-height:1.3;text-align:left}
-input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
-.opt-row{flex-wrap:wrap}.opt-row .opt-btn{max-width:100%;white-space:normal}
-.detail-item-val{overflow-wrap:anywhere}
 .hide{display:none}
 </style>
 </head>
 <body>
-
 <header class="top-bar">
   <div class="brand-box">
     <div class="brand-badge">
@@ -135,11 +127,8 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     </button>
   </div>
 </header>
-
 <div class="wrap">
   <div id="banner" class="msg-banner"></div>
-
-  <!-- HOME -->
   <div id="viewHome">
     <div class="search-row">
       <input type="text" id="qInput" class="search-box" placeholder="Cerca cantiere, mansione o indirizzo..." oninput="paintSites()">
@@ -147,345 +136,74 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     </div>
     <div id="sitesContainer"></div>
   </div>
-
-  <!-- NUOVO CANTIERE -->
   <div id="viewNewSite" class="hide">
     <div class="box">
-      <div class="box-head">
-        <h2 class="box-title">Nuovo Cantiere</h2>
-        <button type="button" class="btn-gray" onclick="goView('home')">Torna alla Home</button>
-      </div>
+      <div class="box-head"><h2 class="box-title">Nuovo Cantiere</h2><button type="button" class="btn-gray" onclick="goView('home')">Torna alla Home</button></div>
       <div id="newSiteFields"></div>
-      <div class="foot-btns">
-        <button type="button" class="btn-gray" onclick="goView('home')">Annulla</button>
-        <button type="button" class="btn-amber" onclick="createSite()">Salva Cantiere</button>
-      </div>
+      <div class="foot-btns"><button type="button" class="btn-gray" onclick="goView('home')">Annulla</button><button type="button" class="btn-amber" onclick="createSite()">Salva Cantiere</button></div>
     </div>
   </div>
-
-  <!-- SCHEDA CANTIERE -->
   <div id="viewSiteDetail" class="hide">
     <div class="box" style="margin-bottom:14px;">
-      <div class="box-head">
-        <h2 class="box-title">Scheda Cantiere</h2>
-        <div class="detail-actions-inline">
-          <button type="button" class="btn-amber" style="padding:9px 13px;font-size:13px;" onclick="openEditSite()">Modifica Cantiere</button>
-          <button type="button" class="btn-gray" onclick="openArchive()">Archivio</button>
-          <button type="button" class="btn-gray" onclick="goView('home')">Torna alla Home</button>
-        </div>
-      </div>
+      <div class="box-head"><h2 class="box-title">Scheda Cantiere</h2><div class="detail-actions-inline"><button type="button" class="btn-amber" style="padding:9px 13px;font-size:13px;" onclick="openEditSite()">Modifica Cantiere</button><button type="button" class="btn-gray" onclick="openArchive()">Archivio</button><button type="button" class="btn-gray" onclick="goView('home')">Torna alla Home</button></div></div>
       <div id="siteDetailBody"></div>
     </div>
     <div class="box">
       <div class="box-head"><h3 class="box-title" style="font-size:17px;">Registro Sopralluoghi</h3></div>
       <div id="siteLogsList"></div>
       <div id="selectedLogViewer" class="log-viewer-box hide"></div>
-      <div class="bottom-new-log-wrap">
-        <button type="button" class="btn-amber" onclick="openNewLogForm()">Nuovo Sopralluogo</button>
-      </div>
+      <div class="bottom-new-log-wrap"><button type="button" class="btn-amber" onclick="openNewLogForm()">Nuovo Sopralluogo</button></div>
     </div>
   </div>
-
-  <!-- NUOVO / MODIFICA SOPRALLUOGO -->
   <div id="viewNewLog" class="hide">
     <div class="box">
-      <div class="box-head">
-        <h2 id="logHeading" class="box-title">Nuovo Sopralluogo</h2>
-        <button type="button" class="btn-gray" onclick="goView('site-detail')">Annulla</button>
-      </div>
+      <div class="box-head"><h2 id="logHeading" class="box-title">Nuovo Sopralluogo</h2><button type="button" class="btn-gray" onclick="goView('site-detail')">Annulla</button></div>
       <div class="row2">
-        <div class="fg">
-          <label class="lbl" for="logDate">Data sopralluogo</label>
-          <input type="date" id="logDate" class="inp">
-          <label class="lbl" for="logTime" style="margin-top:8px;">Orario inizio sopralluogo</label>
-          <input type="time" id="logTime" class="inp">
-          <label class="lbl" for="logTimeEnd" style="margin-top:8px;">Orario fine sopralluogo</label>
-          <input type="time" id="logTimeEnd" class="inp">
-        </div>
-        <div class="fg">
-          <label class="lbl" for="logPhotos">Foto cantiere (fotocamera o libreria foto, qualità originale)</label>
-          <input type="file" id="logPhotos" class="inp" accept="image/*" multiple>
-        </div>
+        <div class="fg"><label class="lbl" for="logDate">Data sopralluogo</label><input type="date" id="logDate" class="inp"><label class="lbl" for="logTime" style="margin-top:8px;">Orario inizio sopralluogo</label><input type="time" id="logTime" class="inp"><label class="lbl" for="logTimeEnd" style="margin-top:8px;">Orario fine sopralluogo</label><input type="time" id="logTimeEnd" class="inp"></div>
+        <div class="fg"><label class="lbl" for="logPhotos">Foto cantiere (fotocamera o libreria foto, qualità originale)</label><input type="file" id="logPhotos" class="inp" accept="image/*" multiple></div>
       </div>
       <div id="logExisting" class="hide"></div>
       <div class="sub-panel" style="margin-bottom:14px;">
         <span class="lbl" style="margin-bottom:10px;">Sono presenti:</span>
-        <div class="fg">
-          <label class="lbl" for="logImpRep">Rappresentante dell'impresa (Nome e Cognome)</label>
-          <input type="text" id="logImpRep" class="inp" placeholder="Nome e Cognome rappresentante impresa">
-        </div>
-        <div class="fg">
-          <label class="lbl" for="logWorkersCount">Numero Lavoratori impresa</label>
-          <select id="logWorkersCount" class="sel"><option value="">-- Seleziona numero lavoratori (1 - 20) --</option></select>
-        </div>
-        <div class="fg" style="margin-bottom:0;">
-          <span class="lbl">Amministratore</span>
-          <div class="opt-row">
-            <button type="button" id="logBtnAdmYes" class="opt-btn" onclick="setLogAdminChoice(true)">SI</button>
-            <button type="button" id="logBtnAdmNo" class="opt-btn on" onclick="setLogAdminChoice(false)">NO</button>
-          </div>
-          <div id="logAdminNameBox" class="sub-panel hide" style="background:var(--white);">
-            <label class="lbl" for="logAdminName">Nome e Cognome dell'amministratore</label>
-            <input type="text" id="logAdminName" class="inp" placeholder="Nome e Cognome amministratore">
-          </div>
-        </div>
+        <div class="fg"><label class="lbl" for="logImpRep">Rappresentante dell'impresa (Nome e Cognome)</label><input type="text" id="logImpRep" class="inp" placeholder="Nome e Cognome rappresentante impresa"></div>
+        <div class="fg"><label class="lbl" for="logWorkersCount">Numero Lavoratori impresa</label><select id="logWorkersCount" class="sel"><option value="">-- Seleziona numero lavoratori (1 - 20) --</option></select></div>
+        <div class="fg" style="margin-bottom:0;"><span class="lbl">Amministratore</span><div class="opt-row"><button type="button" id="logBtnAdmYes" class="opt-btn" onclick="setLogAdminChoice(true)">SI</button><button type="button" id="logBtnAdmNo" class="opt-btn on" onclick="setLogAdminChoice(false)">NO</button></div><div id="logAdminNameBox" class="sub-panel hide" style="background:var(--white);"><label class="lbl" for="logAdminName">Nome e Cognome dell'amministratore</label><input type="text" id="logAdminName" class="inp" placeholder="Nome e Cognome amministratore"></div></div>
       </div>
-      <div class="fg">
-        <label class="lbl" for="logText">Verbale / Note di sopralluogo</label>
-        <textarea id="logText" class="inp" rows="4" placeholder="Scrivi qui le lavorazioni rilevate, prescrizioni e note del verbale..."></textarea>
-      </div>
-      <div class="foot-btns">
-        <button type="button" class="btn-gray" onclick="goView('site-detail')">Indietro</button>
-        <button type="button" class="btn-amber" onclick="addSiteLog()">Salva Sopralluogo</button>
-      </div>
+      <div class="fg"><label class="lbl" for="logText">Verbale / Note di sopralluogo</label><textarea id="logText" class="inp" rows="4" placeholder="Scrivi qui le lavorazioni rilevate, prescrizioni e note del verbale..."></textarea></div>
+      <div class="foot-btns"><button type="button" class="btn-gray" onclick="goView('site-detail')">Indietro</button><button type="button" class="btn-amber" onclick="addSiteLog()">Salva Sopralluogo</button></div>
     </div>
   </div>
-
-  <!-- MODIFICA CANTIERE -->
   <div id="viewEditSite" class="hide">
     <div class="box">
-      <div class="box-head">
-        <h2 class="box-title">Modifica Cantiere</h2>
-        <button type="button" class="btn-gray" onclick="goView('site-detail')">Torna alla Scheda</button>
-      </div>
+      <div class="box-head"><h2 class="box-title">Modifica Cantiere</h2><button type="button" class="btn-gray" onclick="goView('site-detail')">Torna alla Scheda</button></div>
       <div id="editSiteFields"></div>
-      <div class="foot-btns" style="justify-content:space-between;">
-        <button type="button" class="btn-danger" onclick="askDeleteSite()">Cancella Cantiere</button>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button type="button" class="btn-gray" onclick="goView('site-detail')">Annulla</button>
-          <button type="button" class="btn-amber" onclick="saveEditedSite()">Salva Modifiche</button>
-        </div>
-      </div>
+      <div class="foot-btns" style="justify-content:space-between;"><button type="button" class="btn-danger" onclick="askDeleteSite()">Cancella Cantiere</button><div style="display:flex;flex-wrap:wrap;gap:10px;"><button type="button" class="btn-gray" onclick="goView('site-detail')">Annulla</button><button type="button" class="btn-amber" onclick="saveEditedSite()">Salva Modifiche</button></div></div>
     </div>
   </div>
-
-  <!-- ARCHIVIO -->
   <div id="viewArchive" class="hide">
-    <div class="box">
-      <div class="box-head">
-        <h2 class="box-title">Archivio condiviso</h2>
-        <button type="button" id="archBack" class="btn-gray" onclick="archiveBack()">Torna alla Home</button>
-      </div>
-      <div id="archiveBody"></div>
-    </div>
+    <div class="box"><div class="box-head"><h2 class="box-title">Archivio condiviso</h2><button type="button" id="archBack" class="btn-gray" onclick="archiveBack()">Torna alla Home</button></div><div id="archiveBody"></div></div>
   </div>
-
-  <!-- AGGIUNGI / MODIFICA (ARCHIVIO CONDIVISO) -->
   <div id="viewEntity" class="hide">
     <div class="box">
-      <div class="box-head">
-        <h2 id="entityHeading" class="box-title">Aggiungi nuovo</h2>
-        <button type="button" class="btn-gray" onclick="backFromEntity()">Indietro</button>
-      </div>
-
-      <div id="entImpresa" class="hide">
-        <div class="fg"><label class="lbl" for="iRagione">Ragione sociale</label><input type="text" id="iRagione" class="inp"></div>
-        <div class="fg">
-          <label class="lbl" for="iTipo">Tipologia</label>
-          <select id="iTipo" class="sel">
-            <option value="">-- Seleziona tipologia --</option>
-            <option value="S.r.l.">S.r.l.</option>
-            <option value="S.r.l.s.">S.r.l.s.</option>
-            <option value="Ditta individuale / Unipersonale">Ditta individuale / Unipersonale</option>
-            <option value="S.n.c.">S.n.c.</option>
-            <option value="S.a.s.">S.a.s.</option>
-            <option value="S.p.A.">S.p.A.</option>
-            <option value="Consorzio / ATI">Consorzio / ATI</option>
-            <option value="Altro">Altro</option>
-          </select>
-        </div>
-        <div class="fg">
-          <span class="lbl">Sede sociale</span>
-          <div class="row4">
-            <input type="text" id="iInd" class="inp" placeholder="Indirizzo">
-            <input type="text" id="iCit" class="inp" placeholder="Città">
-            <input type="text" id="iProv" class="inp" placeholder="Provincia" maxlength="2">
-            <input type="text" id="iCap" class="inp" placeholder="CAP" maxlength="5">
-          </div>
-        </div>
-        <div class="row2">
-          <div class="fg"><label class="lbl" for="iPec">PEC</label><input type="email" id="iPec" class="inp"></div>
-          <div class="fg"><label class="lbl" for="iMail">E-mail</label><input type="email" id="iMail" class="inp"></div>
-        </div>
-        <div class="fg"><label class="lbl" for="iTel">Telefono</label><input type="tel" id="iTel" class="inp"></div>
-        <div class="foot-btns">
-          <button type="button" class="btn-gray" onclick="backFromEntity()">Annulla</button>
-          <button type="button" class="btn-amber" onclick="saveEntity('impresa')">Salva</button>
-        </div>
-      </div>
-
-      <div id="entCollaboratore" class="hide">
-        <div class="fg">
-          <label class="lbl" for="cTitolo">Titolo</label>
-          <select id="cTitolo" class="sel">
-            <option value="">-- Seleziona titolo --</option>
-            <option value="Ingegnere">Ingegnere</option>
-            <option value="Architetto">Architetto</option>
-            <option value="Geometra">Geometra</option>
-            <option value="Geologo">Geologo</option>
-          </select>
-        </div>
-        <div class="row2">
-          <div class="fg"><label class="lbl" for="cNome">Nome</label><input type="text" id="cNome" class="inp"></div>
-          <div class="fg"><label class="lbl" for="cCognome">Cognome</label><input type="text" id="cCognome" class="inp"></div>
-        </div>
-        <div class="fg">
-          <span class="lbl">Ordine di iscrizione</span>
-          <div class="row2" style="grid-template-columns:1.4fr .6fr 1fr;">
-            <select id="cAlbo" class="sel">
-              <option value="">-- Ordine (plurale) --</option>
-              <option value="Ingegneri">Ingegneri</option>
-              <option value="Architetti">Architetti</option>
-              <option value="Geometri">Geometri</option>
-              <option value="Geologi">Geologi</option>
-            </select>
-            <input type="text" class="inp" value="di" readonly style="text-align:center;background:#F1F5F9;font-weight:700;">
-            <input type="text" id="cNum" class="inp" placeholder="al numero">
-          </div>
-        </div>
-        <div class="fg">
-          <span class="lbl">Sede</span>
-          <div class="row4">
-            <input type="text" id="cInd" class="inp" placeholder="Indirizzo">
-            <input type="text" id="cCit" class="inp" placeholder="Città">
-            <input type="text" id="cProv" class="inp" placeholder="Provincia" maxlength="2">
-            <input type="text" id="cCap" class="inp" placeholder="CAP" maxlength="5">
-          </div>
-        </div>
-        <div class="row2">
-          <div class="fg"><label class="lbl" for="cPec">PEC</label><input type="email" id="cPec" class="inp"></div>
-          <div class="fg"><label class="lbl" for="cMail">E-mail</label><input type="email" id="cMail" class="inp"></div>
-        </div>
-        <div class="fg"><label class="lbl" for="cTel">Telefono</label><input type="tel" id="cTel" class="inp"></div>
-        <div class="foot-btns">
-          <button type="button" class="btn-gray" onclick="backFromEntity()">Annulla</button>
-          <button type="button" class="btn-amber" onclick="saveEntity('collaboratore')">Salva</button>
-        </div>
-      </div>
-
-      <div id="entAmministratore" class="hide">
-        <div class="row2">
-          <div class="fg"><label class="lbl" for="aNome">Nome</label><input type="text" id="aNome" class="inp"></div>
-          <div class="fg"><label class="lbl" for="aCognome">Cognome</label><input type="text" id="aCognome" class="inp"></div>
-        </div>
-        <div class="row2">
-          <div class="fg"><label class="lbl" for="aPec">PEC</label><input type="email" id="aPec" class="inp"></div>
-          <div class="fg"><label class="lbl" for="aMail">E-mail</label><input type="email" id="aMail" class="inp"></div>
-        </div>
-        <div class="fg"><label class="lbl" for="aTel">Telefono</label><input type="tel" id="aTel" class="inp"></div>
-        <div class="foot-btns">
-          <button type="button" class="btn-gray" onclick="backFromEntity()">Annulla</button>
-          <button type="button" class="btn-amber" onclick="saveEntity('amministratore')">Salva</button>
-        </div>
-      </div>
-
+      <div class="box-head"><h2 id="entityHeading" class="box-title">Aggiungi nuovo</h2><button type="button" class="btn-gray" onclick="backFromEntity()">Indietro</button></div>
+      <div id="entImpresa" class="hide"><div class="fg"><label class="lbl" for="iRagione">Ragione sociale</label><input type="text" id="iRagione" class="inp"></div><div class="fg"><label class="lbl" for="iTipo">Tipologia</label><select id="iTipo" class="sel"><option value="">-- Seleziona tipologia --</option><option value="S.r.l.">S.r.l.</option><option value="S.r.l.s.">S.r.l.s.</option><option value="Ditta individuale / Unipersonale">Ditta individuale / Unipersonale</option><option value="S.n.c.">S.n.c.</option><option value="S.a.s.">S.a.s.</option><option value="S.p.A.">S.p.A.</option><option value="Consorzio / ATI">Consorzio / ATI</option><option value="Altro">Altro</option></select></div><div class="fg"><span class="lbl">Sede sociale</span><div class="row4"><input type="text" id="iInd" class="inp" placeholder="Indirizzo"><input type="text" id="iCit" class="inp" placeholder="Città"><input type="text" id="iProv" class="inp" placeholder="Provincia" maxlength="2"><input type="text" id="iCap" class="inp" placeholder="CAP" maxlength="5"></div></div><div class="row2"><div class="fg"><label class="lbl" for="iPec">PEC</label><input type="email" id="iPec" class="inp"></div><div class="fg"><label class="lbl" for="iMail">E-mail</label><input type="email" id="iMail" class="inp"></div></div><div class="fg"><label class="lbl" for="iTel">Telefono</label><input type="tel" id="iTel" class="inp"></div><div class="foot-btns"><button type="button" class="btn-gray" onclick="backFromEntity()">Annulla</button><button type="button" class="btn-amber" onclick="saveEntity('impresa')">Salva</button></div></div>
+      <div id="entCollaboratore" class="hide"><div class="fg"><label class="lbl" for="cTitolo">Titolo</label><select id="cTitolo" class="sel"><option value="">-- Seleziona titolo --</option><option value="Ingegnere">Ingegnere</option><option value="Architetto">Architetto</option><option value="Geometra">Geometra</option><option value="Geologo">Geologo</option></select></div><div class="row2"><div class="fg"><label class="lbl" for="cNome">Nome</label><input type="text" id="cNome" class="inp"></div><div class="fg"><label class="lbl" for="cCognome">Cognome</label><input type="text" id="cCognome" class="inp"></div></div><div class="fg"><span class="lbl">Ordine di iscrizione</span><div class="row2" style="grid-template-columns:1.4fr .6fr 1fr;"><select id="cAlbo" class="sel"><option value="">-- Ordine (plurale) --</option><option value="Ingegneri">Ingegneri</option><option value="Architetti">Architetti</option><option value="Geometri">Geometri</option><option value="Geologi">Geologi</option></select><input type="text" class="inp" value="di" readonly style="text-align:center;background:#F1F5F9;font-weight:700;"><input type="text" id="cNum" class="inp" placeholder="al numero"></div></div><div class="fg"><span class="lbl">Sede</span><div class="row4"><input type="text" id="cInd" class="inp" placeholder="Indirizzo"><input type="text" id="cCit" class="inp" placeholder="Città"><input type="text" id="cProv" class="inp" placeholder="Provincia" maxlength="2"><input type="text" id="cCap" class="inp" placeholder="CAP" maxlength="5"></div></div><div class="row2"><div class="fg"><label class="lbl" for="cPec">PEC</label><input type="email" id="cPec" class="inp"></div><div class="fg"><label class="lbl" for="cMail">E-mail</label><input type="email" id="cMail" class="inp"></div></div><div class="fg"><label class="lbl" for="cTel">Telefono</label><input type="tel" id="cTel" class="inp"></div><div class="foot-btns"><button type="button" class="btn-gray" onclick="backFromEntity()">Annulla</button><button type="button" class="btn-amber" onclick="saveEntity('collaboratore')">Salva</button></div></div>
+      <div id="entAmministratore" class="hide"><div class="row2"><div class="fg"><label class="lbl" for="aNome">Nome</label><input type="text" id="aNome" class="inp"></div><div class="fg"><label class="lbl" for="aCognome">Cognome</label><input type="text" id="aCognome" class="inp"></div></div><div class="row2"><div class="fg"><label class="lbl" for="aPec">PEC</label><input type="email" id="aPec" class="inp"></div><div class="fg"><label class="lbl" for="aMail">E-mail</label><input type="email" id="aMail" class="inp"></div></div><div class="fg"><label class="lbl" for="aTel">Telefono</label><input type="tel" id="aTel" class="inp"></div><div class="foot-btns"><button type="button" class="btn-gray" onclick="backFromEntity()">Annulla</button><button type="button" class="btn-amber" onclick="saveEntity('amministratore')">Salva</button></div></div>
       <div id="entCommittente" class="hide">
-        <div id="preRow" class="fg">
-          <span class="lbl">Pre-selezione committente</span>
-          <div class="opt-row">
-            <button type="button" id="prePriv" class="opt-btn" onclick="pickCommPre('Privato')">Privato</button>
-            <button type="button" id="preCond" class="opt-btn" onclick="pickCommPre('Condominio')">Condominio</button>
-            <button type="button" id="preSoc" class="opt-btn" onclick="pickCommPre('Società')">Società</button>
-          </div>
-        </div>
-
-        <div id="subPriv" class="sub-panel hide">
-          <div class="row2">
-            <div class="fg"><label class="lbl" for="pNome">Nome</label><input type="text" id="pNome" class="inp"></div>
-            <div class="fg"><label class="lbl" for="pCognome">Cognome</label><input type="text" id="pCognome" class="inp"></div>
-          </div>
-          <div class="fg">
-            <span class="lbl">Residenza</span>
-            <div class="row4">
-              <input type="text" id="pInd" class="inp" placeholder="Indirizzo">
-              <input type="text" id="pCit" class="inp" placeholder="Città">
-              <input type="text" id="pProv" class="inp" placeholder="Provincia" maxlength="2">
-              <input type="text" id="pCap" class="inp" placeholder="CAP" maxlength="5">
-            </div>
-          </div>
-          <div class="row2">
-            <div class="fg"><label class="lbl" for="pPec">PEC</label><input type="email" id="pPec" class="inp"></div>
-            <div class="fg"><label class="lbl" for="pMail">E-mail</label><input type="email" id="pMail" class="inp"></div>
-          </div>
-          <div class="fg"><label class="lbl" for="pTel">Telefono</label><input type="tel" id="pTel" class="inp"></div>
-        </div>
-
-        <div id="subCond" class="sub-panel hide">
-          <div class="row2">
-            <div class="fg"><label class="lbl" for="kNome">Nome Condominio</label><input type="text" id="kNome" class="inp"></div>
-            <div class="fg"><label class="lbl" for="kCf">Codice Fiscale Condominio</label><input type="text" id="kCf" class="inp"></div>
-          </div>
-          <div class="fg">
-            <span class="lbl">Indirizzo</span>
-            <div class="row4">
-              <input type="text" id="kInd" class="inp" placeholder="Indirizzo">
-              <input type="text" id="kCit" class="inp" placeholder="Città">
-              <input type="text" id="kProv" class="inp" placeholder="Provincia" maxlength="2">
-              <input type="text" id="kCap" class="inp" placeholder="CAP" maxlength="5">
-            </div>
-          </div>
-          <div class="fg">
-            <span class="lbl">Amministratore</span>
-            <div class="opt-row" style="margin-bottom:8px;">
-              <button type="button" class="opt-btn" onclick="openEntity('amministratore','committente')">Aggiungi nuovo</button>
-              <button type="button" class="opt-btn on" onclick="document.getElementById('kAdminSel').focus()">Scegli da Elenco</button>
-            </div>
-            <select id="kAdminSel" class="sel" onchange="setCondAdmin(this.value)">
-              <option value="">-- Seleziona amministratore --</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="subSoc" class="sub-panel hide">
-          <div class="fg"><label class="lbl" for="sRagione">Ragione sociale</label><input type="text" id="sRagione" class="inp"></div>
-          <div class="fg">
-            <label class="lbl" for="sTipo">Tipologia</label>
-            <select id="sTipo" class="sel">
-              <option value="">-- Seleziona tipologia --</option>
-              <option value="S.r.l.">S.r.l.</option>
-              <option value="S.r.l.s.">S.r.l.s.</option>
-              <option value="Ditta individuale / Unipersonale">Ditta individuale / Unipersonale</option>
-              <option value="S.n.c.">S.n.c.</option>
-              <option value="S.a.s.">S.a.s.</option>
-              <option value="S.p.A.">S.p.A.</option>
-              <option value="Consorzio / ATI">Consorzio / ATI</option>
-              <option value="Altro">Altro</option>
-            </select>
-          </div>
-          <div class="fg">
-            <span class="lbl">Sede sociale</span>
-            <div class="row4">
-              <input type="text" id="sInd" class="inp" placeholder="Indirizzo">
-              <input type="text" id="sCit" class="inp" placeholder="Città">
-              <input type="text" id="sProv" class="inp" placeholder="Provincia" maxlength="2">
-              <input type="text" id="sCap" class="inp" placeholder="CAP" maxlength="5">
-            </div>
-          </div>
-          <div class="row2">
-            <div class="fg"><label class="lbl" for="sPec">PEC</label><input type="email" id="sPec" class="inp"></div>
-            <div class="fg"><label class="lbl" for="sMail">E-mail</label><input type="email" id="sMail" class="inp"></div>
-          </div>
-          <div class="fg"><label class="lbl" for="sTel">Telefono</label><input type="tel" id="sTel" class="inp"></div>
-        </div>
-
-        <div class="foot-btns">
-          <button type="button" class="btn-gray" onclick="backFromEntity()">Annulla</button>
-          <button type="button" class="btn-amber" onclick="saveCommittente()">Salva</button>
-        </div>
+        <div id="preRow" class="fg"><span class="lbl">Pre-selezione committente</span><div class="opt-row"><button type="button" id="prePriv" class="opt-btn" onclick="pickCommPre('Privato')">Privato</button><button type="button" id="preCond" class="opt-btn" onclick="pickCommPre('Condominio')">Condominio</button><button type="button" id="preSoc" class="opt-btn" onclick="pickCommPre('Società')">Società</button></div></div>
+        <div id="subPriv" class="sub-panel hide"><div class="row2"><div class="fg"><label class="lbl" for="pNome">Nome</label><input type="text" id="pNome" class="inp"></div><div class="fg"><label class="lbl" for="pCognome">Cognome</label><input type="text" id="pCognome" class="inp"></div></div><div class="fg"><span class="lbl">Residenza</span><div class="row4"><input type="text" id="pInd" class="inp" placeholder="Indirizzo"><input type="text" id="pCit" class="inp" placeholder="Città"><input type="text" id="pProv" class="inp" placeholder="Provincia" maxlength="2"><input type="text" id="pCap" class="inp" placeholder="CAP" maxlength="5"></div></div><div class="row2"><div class="fg"><label class="lbl" for="pPec">PEC</label><input type="email" id="pPec" class="inp"></div><div class="fg"><label class="lbl" for="pMail">E-mail</label><input type="email" id="pMail" class="inp"></div></div><div class="fg"><label class="lbl" for="pTel">Telefono</label><input type="tel" id="pTel" class="inp"></div></div>
+        <div id="subCond" class="sub-panel hide"><div class="row2"><div class="fg"><label class="lbl" for="kNome">Nome Condominio</label><input type="text" id="kNome" class="inp"></div><div class="fg"><label class="lbl" for="kCf">Codice Fiscale Condominio</label><input type="text" id="kCf" class="inp"></div></div><div class="fg"><span class="lbl">Indirizzo</span><div class="row4"><input type="text" id="kInd" class="inp" placeholder="Indirizzo"><input type="text" id="kCit" class="inp" placeholder="Città"><input type="text" id="kProv" class="inp" placeholder="Provincia" maxlength="2"><input type="text" id="kCap" class="inp" placeholder="CAP" maxlength="5"></div></div><div class="fg"><span class="lbl">Amministratore</span><div class="opt-row" style="margin-bottom:8px;"><button type="button" class="opt-btn" onclick="openEntity('amministratore','committente')">Aggiungi nuovo</button><button type="button" class="opt-btn on" onclick="document.getElementById('kAdminSel').focus()">Scegli da Elenco</button></div><select id="kAdminSel" class="sel" onchange="setCondAdmin(this.value)"><option value="">-- Seleziona amministratore --</option></select></div></div>
+        <div id="subSoc" class="sub-panel hide"><div class="fg"><label class="lbl" for="sRagione">Ragione sociale</label><input type="text" id="sRagione" class="inp"></div><div class="fg"><label class="lbl" for="sTipo">Tipologia</label><select id="sTipo" class="sel"><option value="">-- Seleziona tipologia --</option><option value="S.r.l.">S.r.l.</option><option value="S.r.l.s.">S.r.l.s.</option><option value="Ditta individuale / Unipersonale">Ditta individuale / Unipersonale</option><option value="S.n.c.">S.n.c.</option><option value="S.a.s.">S.a.s.</option><option value="S.p.A.">S.p.A.</option><option value="Consorzio / ATI">Consorzio / ATI</option><option value="Altro">Altro</option></select></div><div class="fg"><span class="lbl">Sede sociale</span><div class="row4"><input type="text" id="sInd" class="inp" placeholder="Indirizzo"><input type="text" id="sCit" class="inp" placeholder="Città"><input type="text" id="sProv" class="inp" placeholder="Provincia" maxlength="2"><input type="text" id="sCap" class="inp" placeholder="CAP" maxlength="5"></div></div><div class="row2"><div class="fg"><label class="lbl" for="sPec">PEC</label><input type="email" id="sPec" class="inp"></div><div class="fg"><label class="lbl" for="sMail">E-mail</label><input type="email" id="sMail" class="inp"></div></div><div class="fg"><label class="lbl" for="sTel">Telefono</label><input type="tel" id="sTel" class="inp"></div></div>
+        <div class="foot-btns"><button type="button" class="btn-gray" onclick="backFromEntity()">Annulla</button><button type="button" class="btn-amber" onclick="saveCommittente()">Salva</button></div>
       </div>
     </div>
   </div>
 </div>
-
-<!-- INVIO VERBALE -->
 <div id="mailModal" class="mail-backdrop hide" role="dialog" aria-modal="true">
   <div class="mail-card">
     <h3 class="box-title" style="margin-bottom:6px;">Invia verbale per e-mail</h3>
     <p id="mailInfo" class="confirm-text" style="margin-bottom:12px;"></p>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-      <span class="lbl" style="margin:0;">Destinatari del cantiere</span>
-      <button type="button" class="btn-gray" style="padding:4px 9px;font-size:12px;" onclick="mailAll()">Tutti / nessuno</button>
-    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;"><span class="lbl" style="margin:0;">Destinatari del cantiere</span><button type="button" class="btn-gray" style="padding:4px 9px;font-size:12px;" onclick="mailAll()">Tutti / nessuno</button></div>
     <div id="mailRcp"></div>
     <div class="fg"><label class="lbl" for="mailExtra">Altri indirizzi (separati da virgola)</label><input type="text" id="mailExtra" class="inp" placeholder="nome@esempio.it"></div>
     <div class="fg"><label class="lbl" for="mailSubj">Oggetto</label><input type="text" id="mailSubj" class="inp"></div>
@@ -493,26 +211,20 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     <div id="mailBtns" class="foot-btns" style="margin-top:6px;"></div>
   </div>
 </div>
-
-<!-- CONFERMA GENERICA -->
 <div id="confirmModal" class="confirm-backdrop hide" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="confirm-card">
     <h3 id="confirmTitle" class="confirm-title"></h3>
     <p id="confirmDesc" class="confirm-text"></p>
-    <div class="confirm-actions">
-      <button type="button" class="btn-gray" onclick="cancelConfirm()">Annulla</button>
-      <button type="button" id="confirmOk" class="btn-danger" style="padding:10px 15px;font-size:13px;" onclick="okConfirm()">Conferma</button>
-    </div>
+    <div class="confirm-actions"><button type="button" class="btn-gray" onclick="cancelConfirm()">Annulla</button><button type="button" id="confirmOk" class="btn-danger" style="padding:10px 15px;font-size:13px;" onclick="okConfirm()">Conferma</button></div>
   </div>
 </div>
-
 <script>
 (function() {
-  /* ================= CONFIGURAZIONE ================= */
-  // URL dell'app web Apps Script (vedi apps-script.gs) e chiave segreta (la stessa dello script).
+  var DEFAULT_DRIVE_URL = "https://script.google.com/macros/s/AKfycbxzx_yEBZ-r2sXxtFJ0_nVGIjypTi39uSJAqDpE7g26R2mESXwUFwnjawTF0sQMDlet/exec";
+  var DEFAULT_DRIVE_KEY = "Giulio301957";
   function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
-  var DRIVE_SCRIPT_URL = lsGet("sc_drive_url");
-  var DRIVE_SECRET = lsGet("sc_drive_key");
+  var DRIVE_SCRIPT_URL = lsGet("sc_drive_url") || DEFAULT_DRIVE_URL;
+  var DRIVE_SECRET = lsGet("sc_drive_key") || DEFAULT_DRIVE_KEY;
 
   var STORAGE_KEY = "sc_diario_v2";
   var DEF_RDL = "Io (Ing. Giovanni Costantini)";
@@ -534,78 +246,86 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     committenti: []
   };
 
-  /* ================= UTILITY ================= */
   function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function(m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]; }); }
+  function todayISO() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function itDate(iso) { if (!iso) return "Da definire"; var p = iso.split("-"); return p.length === 3 ? (p[2] + "/" + p[1] + "/" + p[0]) : iso; }
+  function mapsUrl(addr) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((addr || "").trim() || "Pescara"); }
+  function findById(arr, id) { if (!Array.isArray(arr) || !id) return null; for (var i = 0; i < arr.length; i++) { if (arr[i] && arr[i].id === id) return arr[i]; } return null; }
+  function formatImporto(val) { var s = String(val || "").trim(); if (!s) return "Non indicato"; return s.indexOf("€") === -1 ? "€ " + s : s; }
+  function say(txt) { var b = $("banner"); b.textContent = txt; b.style.display = "block"; clearTimeout(say._t); say._t = setTimeout(function() { b.style.display = "none"; }, 3500); }
 
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function(m) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
-    });
-  }
-
-  function todayISO() {
-    var d = new Date();
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  }
-
-  function itDate(iso) {
-    if (!iso) return "Da definire";
-    var p = iso.split("-");
-    return p.length === 3 ? (p[2] + "/" + p[1] + "/" + p[0]) : iso;
-  }
-
-  function mapsUrl(addr) {
-    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((addr || "").trim() || "Pescara");
-  }
-
-  function findById(arr, id) {
-    if (!Array.isArray(arr) || !id) return null;
-    for (var i = 0; i < arr.length; i++) {
-      if (arr[i] && arr[i].id === id) return arr[i];
-    }
-    return null;
-  }
-
-  function formatImporto(val) {
-    var s = String(val || "").trim();
-    if (!s) return "Non indicato";
-    return s.indexOf("€") === -1 ? "€ " + s : s;
-  }
-
-  function say(txt) {
-    var b = $("banner");
-    b.textContent = txt;
-    b.style.display = "block";
-    clearTimeout(say._t);
-    say._t = setTimeout(function() { b.style.display = "none"; }, 3500);
-  }
-
-  /* ================= DATABASE LOCALE ================= */
   var db;
   try { db = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (err) { db = null; }
   if (!db || !Array.isArray(db.sites)) db = JSON.parse(JSON.stringify(seed));
   normalizeDb();
 
   function normalizeDb() {
-    ["imprese", "collaboratori", "amministratori", "committenti"].forEach(function(k) {
-      if (!Array.isArray(db[k])) db[k] = [];
+    ["imprese", "collaboratori", "amministratori", "committenti"].forEach(function(k) { if (!Array.isArray(db[k])) db[k] = []; });
+    db.sites.forEach(function(s) { if (!Array.isArray(s.sopralluoghi)) s.sopralluoghi = []; });
+  }
+
+  var syncingDb = false;
+  var lastDbSyncTs = 0;
+
+  function syncSaveDbToDrive() {
+    if (!DRIVE_SCRIPT_URL || !DRIVE_SECRET) return Promise.resolve();
+    return fetch(DRIVE_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        key: DRIVE_SECRET,
+        action: "saveDb",
+        db: db
+      })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (!d || !d.ok) {
+        console.warn("Salvataggio archivio su Drive non riuscito:", d && d.error);
+      }
+    })
+    .catch(function(err) {
+      console.warn("Errore di rete durante il salvataggio archivio su Drive:", err);
     });
-    db.sites.forEach(function(s) {
-      if (!Array.isArray(s.sopralluoghi)) s.sopralluoghi = [];
-    });
+  }
+
+  function syncLoadDbFromDrive(forceRefresh) {
+    if (!DRIVE_SCRIPT_URL || !DRIVE_SECRET || syncingDb) return Promise.resolve();
+    var now = Date.now();
+    if (!forceRefresh && now - lastDbSyncTs < 4000) return Promise.resolve();
+    syncingDb = true;
+    var url = DRIVE_SCRIPT_URL + "?action=load&key=" + encodeURIComponent(DRIVE_SECRET) + "&_t=" + now;
+    return fetch(url, { method: "GET" })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d && d.ok && d.db && Array.isArray(d.db.sites)) {
+          db = d.db;
+          normalizeDb();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+          lastDbSyncTs = Date.now();
+          if (curView === "home") window.paintSites();
+          else if (curView === "site-detail") renderSiteDetail();
+          else if (curView === "archive") renderArchive();
+        }
+      })
+      .catch(function(err) {
+        console.warn("Lettura archivio da Drive non riuscita:", err);
+      })
+      .then(function() {
+        syncingDb = false;
+      });
   }
 
   function persist() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      syncSaveDbToDrive();
       return true;
-    } catch (err) {
-      say("ATTENZIONE: memoria del browser piena, modifiche NON salvate. Esporta un backup.");
-      return false;
     }
+    catch (err) { say("ATTENZIONE: memoria del browser piena, modifiche NON salvate. Esporta un backup."); return false; }
   }
 
-  /* ================= INDEXEDDB (foto originali in coda) ================= */
   var idbPromise = null;
   function idb() {
     if (idbPromise) return idbPromise;
@@ -619,7 +339,6 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     idbPromise.catch(function() { idbPromise = null; });
     return idbPromise;
   }
-
   function idbTx(mode, fn, store) {
     return idb().then(function(d) {
       return new Promise(function(res, rej) {
@@ -640,16 +359,10 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
   function pdfGet(id) { return idbTx("readonly", function(s) { return s.get(id); }, "fotopdf"); }
   function pdfDelSafe(id) { return idbTx("readwrite", function(s) { return s["delete"](id); }, "fotopdf").catch(function() {}); }
 
-  /* ================= GOOGLE DRIVE ================= */
   var driveState = { ok: false, label: "Drive: Verifica..." };
   var uploading = false;
 
-  function setDriveBadge(ok, label) {
-    driveState.ok = ok;
-    driveState.label = label;
-    refreshBadge();
-  }
-
+  function setDriveBadge(ok, label) { driveState.ok = ok; driveState.label = label; refreshBadge(); }
   function refreshBadge() {
     var btn = $("driveStatusBtn"), txt = $("driveStatusText");
     if (!btn || !txt) return;
@@ -691,7 +404,7 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
       var r = new FileReader();
       r.onload = function() { res(String(r.result).split(",")[1]); };
       r.onerror = function() { rej(r.error); };
-      r.readAsDataURL(blob); // file originale, nessuna ricompressione
+      r.readAsDataURL(blob);
     });
   }
 
@@ -704,7 +417,6 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     var lg = site ? findById(site.sopralluoghi, rec.logId) : null;
     var f = lg ? findById(lg.foto || [], rec.id) : null;
     if (!f) {
-      // foto orfana (sopralluogo cancellato): la elimino solo se vecchia, per non toccare salvataggi in corso
       return (Date.now() - (rec.ts || 0) > 600000) ? idbDelSafe(rec.id) : Promise.resolve();
     }
     return fileToBase64(rec.blob).then(function(b64) {
@@ -738,7 +450,7 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
         var k = keys[i++];
         return idbGet(k).then(function(rec) {
           return rec ? uploadRec(rec) : null;
-        }).then(next); // una foto per volta; al primo errore si interrompe
+        }).then(next);
       }
       return next();
     }).catch(function() {
@@ -749,17 +461,11 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     });
   }
 
-  /* ================= MINIATURE FOTO ================= */
   var objUrls = [];
-  function revokeUrls() {
-    objUrls.forEach(function(u) { URL.revokeObjectURL(u); });
-    objUrls = [];
-  }
+  function revokeUrls() { objUrls.forEach(function(u) { URL.revokeObjectURL(u); }); objUrls = []; }
 
   function thumbHtml(f) {
-    if (typeof f === "string") { // vecchio formato: base64 salvato in locale
-      return '<img class="photo-thumb" src="' + f + '" alt="Foto cantiere">';
-    }
+    if (typeof f === "string") return '<img class="photo-thumb" src="' + f + '" alt="Foto cantiere">';
     if (f.driveId) {
       return '<a href="https://drive.google.com/file/d/' + esc(f.driveId) + '/view" target="_blank" rel="noopener">' +
         '<img class="photo-thumb" src="https://drive.google.com/thumbnail?id=' + esc(f.driveId) + '&sz=w400" alt="Foto su Drive"></a>';
@@ -780,7 +486,6 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     });
   }
 
-  /* ================= CONFERMA GENERICA ================= */
   var confirmCb = null;
   function askConfirm(title, text, okLabel, cb) {
     $("confirmTitle").textContent = title;
@@ -789,17 +494,9 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     confirmCb = cb;
     $("confirmModal").className = "confirm-backdrop";
   }
-  window.cancelConfirm = function() {
-    $("confirmModal").className = "confirm-backdrop hide";
-    confirmCb = null;
-  };
-  window.okConfirm = function() {
-    var cb = confirmCb;
-    window.cancelConfirm();
-    if (cb) cb();
-  };
+  window.cancelConfirm = function() { $("confirmModal").className = "confirm-backdrop hide"; confirmCb = null; };
+  window.okConfirm = function() { var cb = confirmCb; window.cancelConfirm(); if (cb) cb(); };
 
-  /* ================= NAVIGAZIONE ================= */
   var VIEWS = {
     "home": "viewHome", "new-site": "viewNewSite", "entity": "viewEntity", "site-detail": "viewSiteDetail",
     "new-log": "viewNewLog", "edit-site": "viewEditSite", "archive": "viewArchive"
@@ -813,7 +510,7 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
   window.goView = function(name) {
     curView = name;
     for (var k in VIEWS) { $(VIEWS[k]).className = (k === name) ? "" : "hide"; }
-    if (name === "home") paintSites();
+    if (name === "home") { paintSites(); syncLoadDbFromDrive(true); }
     else if (name === "site-detail") renderSiteDetail();
     else if (name === "archive") renderArchive();
     window.scrollTo(0, 0);
@@ -824,7 +521,6 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     el.className = el.className.indexOf("hide") !== -1 ? "sub-panel" : "sub-panel hide";
   };
 
-  /* ================= HOME ================= */
   window.paintSites = function() {
     var q = ($("qInput").value || "").toLowerCase().trim();
     var list = db.sites.slice().sort(function(a, b) {
@@ -872,7 +568,6 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     window.goView("site-detail");
   };
 
-  /* ================= FORM CANTIERE (nuovo / modifica) ================= */
   var KEYS = {
     Comm:   { arr: "committenti",    kind: "committente",    lbl: "Committente",    ph: "Seleziona committente" },
     Imp:    { arr: "imprese",        kind: "impresa",        lbl: "Impresa",        ph: "Seleziona impresa" },
@@ -881,9 +576,7 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
   };
   var KIND_KEY = { committente: "Comm", impresa: "Imp", amministratore: "Admin", collaboratore: "Collab" };
 
-  function newState() {
-    return { inc: [], rdl: DEF_RDL, Comm: "", commText: "", Imp: "", Admin: "", collab: [], collabOn: false };
-  }
+  function newState() { return { inc: [], rdl: DEF_RDL, Comm: "", commText: "", Imp: "", Admin: "", collab: [], collabOn: false }; }
   var ST = { "new": newState(), "edit": newState() };
   function P(m) { return m === "new" ? "n" : "e"; }
 
@@ -968,51 +661,13 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     $(p + "IncarichiNota").textContent = st.inc.length ? ("Selezionati: " + st.inc.join(", ")) : "Nessun incarico selezionato";
   }
 
-  window.toggleInc = function(m, i) {
-    var st = ST[m], name = INCARICHI[i], idx = st.inc.indexOf(name);
-    if (idx === -1) st.inc.push(name); else st.inc.splice(idx, 1);
-    renderInc(m);
-  };
-
-  function renderRdl(m) {
-    var p = P(m), st = ST[m];
-    $(p + "RdlGroup").innerHTML = RDL_OPTS.map(function(o, i) {
-      return '<button type="button" class="opt-btn' + (st.rdl === o ? " on" : "") + '" onclick="pickRdl(\'' + m + '\',' + i + ')">' + esc(o) + '</button>';
-    }).join("");
-  }
-
-  window.pickRdl = function(m, i) {
-    ST[m].rdl = RDL_OPTS[i];
-    renderRdl(m);
-  };
-
-  window.syncTitolo = function(m) {
-    var p = P(m), v = $(p + "Titolo").value;
-    $(p + "BoxTitoloAltro").className = v === "Altro" ? "sub-panel" : "sub-panel hide";
-    if (v !== "Altro") $(p + "TitoloAltro").value = "";
-  };
-
-  window.syncMaps = function(m) {
-    var p = P(m), v = $(p + "Indirizzo").value, a = $(p + "MapsLink");
-    a.href = mapsUrl(v);
-    a.textContent = v.trim() ? ('Apri "' + v.trim() + '" su Google Maps') : "Apri su Google Maps";
-  };
-
-  function applyCollabToggle(m) {
-    var p = P(m), on = ST[m].collabOn;
-    $(p + "BtnColYes").className = "opt-btn" + (on ? " on" : "");
-    $(p + "BtnColNo").className = "opt-btn" + (!on ? " on" : "");
-    $(p + "BoxCollabYes").className = on ? "sub-panel" : "sub-panel hide";
-  }
-
-  window.toggleCollab = function(m, yes) {
-    ST[m].collabOn = !!yes;
-    if (!yes) {
-      ST[m].collab = [];
-      refreshInfo(m, "Collab");
-    }
-    applyCollabToggle(m);
-  };
+  window.toggleInc = function(m, i) { var st = ST[m], name = INCARICHI[i], idx = st.inc.indexOf(name); if (idx === -1) st.inc.push(name); else st.inc.splice(idx, 1); renderInc(m); };
+  function renderRdl(m) { var p = P(m), st = ST[m]; $(p + "RdlGroup").innerHTML = RDL_OPTS.map(function(o, i) { return '<button type="button" class="opt-btn' + (st.rdl === o ? " on" : "") + '" onclick="pickRdl(\'' + m + '\',' + i + ')">' + esc(o) + '</button>'; }).join(""); }
+  window.pickRdl = function(m, i) { ST[m].rdl = RDL_OPTS[i]; renderRdl(m); };
+  window.syncTitolo = function(m) { var p = P(m), v = $(p + "Titolo").value; $(p + "BoxTitoloAltro").className = v === "Altro" ? "sub-panel" : "sub-panel hide"; if (v !== "Altro") $(p + "TitoloAltro").value = ""; };
+  window.syncMaps = function(m) { var p = P(m), v = $(p + "Indirizzo").value, a = $(p + "MapsLink"); a.href = mapsUrl(v); a.textContent = v.trim() ? ('Apri "' + v.trim() + '" su Google Maps') : "Apri su Google Maps"; };
+  function applyCollabToggle(m) { var p = P(m), on = ST[m].collabOn; $(p + "BtnColYes").className = "opt-btn" + (on ? " on" : ""); $(p + "BtnColNo").className = "opt-btn" + (!on ? " on" : ""); $(p + "BoxCollabYes").className = on ? "sub-panel" : "sub-panel hide"; }
+  window.toggleCollab = function(m, yes) { ST[m].collabOn = !!yes; if (!yes) { ST[m].collab = []; refreshInfo(m, "Collab"); } applyCollabToggle(m); };
 
   function refreshInfo(m, key) {
     var p = P(m), el = $(p + "Info" + key), st = ST[m];
@@ -1023,18 +678,12 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
         return c ? '<span class="chip">' + esc(entLabel("Collab", c)) + ' <button type="button" class="chip-x" aria-label="Rimuovi collaboratore" onclick="removeCollab(\'' + m + '\',\'' + esc(id) + '\')">&times;</button></span>' : "";
       }).join("");
       if (!chips) { el.className = "note-bar hide"; el.innerHTML = ""; return; }
-      el.className = "note-bar";
-      el.innerHTML = "Collaboratori: " + chips;
-      return;
+      el.className = "note-bar"; el.innerHTML = "Collaboratori: " + chips; return;
     }
     var found = findById(db[KEYS[key].arr], st[key]);
     if (!found) {
-      if (key === "Comm" && st.commText) {
-        el.className = "note-bar";
-        el.textContent = "Committente: " + st.commText;
-      } else {
-        el.className = "note-bar hide";
-      }
+      if (key === "Comm" && st.commText) { el.className = "note-bar"; el.textContent = "Committente: " + st.commText; }
+      else el.className = "note-bar hide";
       return;
     }
     el.className = "note-bar";
@@ -1043,22 +692,8 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     else el.textContent = "Amministratore selezionato: " + entLabel("Admin", found);
   }
 
-  window.removeCollab = function(m, id) {
-    ST[m].collab = ST[m].collab.filter(function(x) { return x !== id; });
-    refreshInfo(m, "Collab");
-  };
-
-  window.pickFrom = function(m, key) {
-    var p = P(m), sel = $(p + "Sel" + key), v = sel.value, st = ST[m];
-    if (key === "Collab") {
-      if (v && st.collab.indexOf(v) === -1) st.collab.push(v);
-      sel.value = "";
-    } else {
-      st[key] = v;
-      if (key === "Comm") st.commText = "";
-    }
-    refreshInfo(m, key);
-  };
+  window.removeCollab = function(m, id) { ST[m].collab = ST[m].collab.filter(function(x) { return x !== id; }); refreshInfo(m, "Collab"); };
+  window.pickFrom = function(m, key) { var p = P(m), sel = $(p + "Sel" + key), v = sel.value, st = ST[m]; if (key === "Collab") { if (v && st.collab.indexOf(v) === -1) st.collab.push(v); sel.value = ""; } else { st[key] = v; if (key === "Comm") st.commText = ""; } refreshInfo(m, key); };
 
   var condAdminId = "";
   window.setCondAdmin = function(v) { condAdminId = v; };
@@ -1085,161 +720,85 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
   }
 
   function setForm(m, site) {
-    var p = P(m), s = site || {};
-    var st = ST[m] = newState();
-    $(p + "Oggetto").value = s.oggetto || "";
-    $(p + "Importo").value = s.importoLavori || "";
-    $(p + "Indirizzo").value = s.indirizzo || "";
-    $(p + "Protocollo").value = s.protocollo || "";
-    $(p + "DataProt").value = s.dataProtocollo || "";
-    $(p + "FineLavori").value = s.fineLavori || "";
+    var p = P(m), s = site || {}, st = ST[m] = newState();
+    $(p + "Oggetto").value = s.oggetto || ""; $(p + "Importo").value = s.importoLavori || ""; $(p + "Indirizzo").value = s.indirizzo || "";
+    $(p + "Protocollo").value = s.protocollo || ""; $(p + "DataProt").value = s.dataProtocollo || ""; $(p + "FineLavori").value = s.fineLavori || "";
     var te = s.titoloEdilizio || "";
     if (!te) { $(p + "Titolo").value = ""; $(p + "TitoloAltro").value = ""; }
     else if (TITOLI.indexOf(te) !== -1) { $(p + "Titolo").value = te; $(p + "TitoloAltro").value = ""; }
     else { $(p + "Titolo").value = "Altro"; $(p + "TitoloAltro").value = te; }
     window.syncTitolo(m);
-    st.inc = Array.isArray(s.incarichi)
-      ? s.incarichi.slice()
-      : (site && s.mansione ? s.mansione.split(",").map(function(x) { return x.trim(); }).filter(function(x) { return INCARICHI.indexOf(x) !== -1; }) : []);
+    st.inc = Array.isArray(s.incarichi) ? s.incarichi.slice() : (site && s.mansione ? s.mansione.split(",").map(function(x) { return x.trim(); }).filter(function(x) { return INCARICHI.indexOf(x) !== -1; }) : []);
     st.rdl = s.rdl || DEF_RDL;
-    st.Comm = s.committenteId || "";
-    st.commText = s.committente || "";
-    st.Imp = s.impresaId || "";
-    st.Admin = s.amministratoreId || "";
-    st.collab = Array.isArray(s.collaboratoriIds) ? s.collaboratoriIds.slice() : [];
-    st.collabOn = st.collab.length > 0;
-    renderInc(m);
-    renderRdl(m);
-    applyCollabToggle(m);
-    fillSelects(m);
-    window.syncMaps(m);
+    st.Comm = s.committenteId || ""; st.commText = s.committente || ""; st.Imp = s.impresaId || ""; st.Admin = s.amministratoreId || "";
+    st.collab = Array.isArray(s.collaboratoriIds) ? s.collaboratoriIds.slice() : []; st.collabOn = st.collab.length > 0;
+    renderInc(m); renderRdl(m); applyCollabToggle(m); fillSelects(m); window.syncMaps(m);
   }
 
   function readSiteForm(m) {
-    var p = P(m), st = ST[m];
-    var te = $(p + "Titolo").value;
+    var p = P(m), st = ST[m], te = $(p + "Titolo").value;
     var teFinal = te === "Altro" ? ($(p + "TitoloAltro").value.trim() || "Altro") : te;
     var comm = findById(db.committenti, st.Comm);
     return {
-      oggetto: $(p + "Oggetto").value.trim(),
-      importoLavori: $(p + "Importo").value.trim(),
+      oggetto: $(p + "Oggetto").value.trim(), importoLavori: $(p + "Importo").value.trim(),
       indirizzo: $(p + "Indirizzo").value.trim() || "Indirizzo da definire",
-      committente: comm ? commLabel(comm) : st.commText,
-      committenteId: st.Comm,
-      impresaId: st.Imp,
-      collaboratoriIds: st.collab.slice(),
-      amministratoreId: st.Admin,
-      titoloEdilizio: teFinal,
-      protocollo: $(p + "Protocollo").value.trim(),
-      dataProtocollo: $(p + "DataProt").value,
-      incarichi: st.inc.slice(),
-      mansione: st.inc.length ? st.inc.join(", ") : "Incarico tecnico",
-      fineLavori: $(p + "FineLavori").value, // se vuota resta vuota ("Da definire")
-      rdl: st.rdl
+      committente: comm ? commLabel(comm) : st.commText, committenteId: st.Comm,
+      impresaId: st.Imp, collaboratoriIds: st.collab.slice(), amministratoreId: st.Admin,
+      titoloEdilizio: teFinal, protocollo: $(p + "Protocollo").value.trim(), dataProtocollo: $(p + "DataProt").value,
+      incarichi: st.inc.slice(), mansione: st.inc.length ? st.inc.join(", ") : "Incarico tecnico",
+      fineLavori: $(p + "FineLavori").value, rdl: st.rdl
     };
   }
 
-  window.openNewSite = function() {
-    setForm("new", null);
-    window.goView("new-site");
-  };
+  window.openNewSite = function() { setForm("new", null); window.goView("new-site"); };
 
   window.createSite = function() {
     var d = readSiteForm("new");
     if (!d.oggetto) { say("Inserisci l'oggetto del cantiere."); return; }
     d.id = "s-" + Date.now();
     d.commessa = "SC-" + new Date().getFullYear() + "-" + Math.floor(100 + Math.random() * 900);
-    d.creato = todayISO();
-    d.ultimoSopralluogo = "";
-    d.sopralluoghi = [];
+    d.creato = todayISO(); d.ultimoSopralluogo = ""; d.sopralluoghi = [];
     db.sites.push(d);
     if (!persist()) { db.sites.pop(); return; }
-    say("Cantiere salvato.");
-    window.goView("home");
+    say("Cantiere salvato."); window.goView("home");
   };
 
-  window.openEditSite = function() {
-    var site = findById(db.sites, activeSiteId);
-    if (!site) return;
-    setForm("edit", site);
-    window.goView("edit-site");
-  };
+  window.openEditSite = function() { var site = findById(db.sites, activeSiteId); if (!site) return; setForm("edit", site); window.goView("edit-site"); };
 
   window.saveEditedSite = function() {
-    var site = findById(db.sites, activeSiteId);
-    if (!site) return;
-    var d = readSiteForm("edit");
-    if (!d.oggetto) { say("Inserisci l'oggetto del cantiere."); return; }
+    var site = findById(db.sites, activeSiteId); if (!site) return;
+    var d = readSiteForm("edit"); if (!d.oggetto) { say("Inserisci l'oggetto del cantiere."); return; }
     var backup = JSON.parse(JSON.stringify(site));
     for (var k in d) site[k] = d[k];
-    if (!persist()) {
-      for (var k2 in backup) site[k2] = backup[k2];
-      return;
-    }
-    say("Modifiche al cantiere salvate.");
-    window.goView("site-detail");
+    if (!persist()) { for (var k2 in backup) site[k2] = backup[k2]; return; }
+    say("Modifiche al cantiere salvate."); window.goView("site-detail");
   };
 
   function dropLocalPhotos(logs) {
-    (logs || []).forEach(function(lg) {
-      (lg.foto || []).forEach(function(f) {
-        if (f && typeof f === "object") { idbDelSafe(f.id); pdfDelSafe(f.id); }
-      });
-    });
+    (logs || []).forEach(function(lg) { (lg.foto || []).forEach(function(f) { if (f && typeof f === "object") { idbDelSafe(f.id); pdfDelSafe(f.id); } }); });
   }
 
   window.askDeleteSite = function() {
-    var site = findById(db.sites, activeSiteId);
-    if (!site) return;
-    askConfirm(
-      "Conferma cancellazione cantiere",
-      'Vuoi davvero cancellare il cantiere "' + (site.oggetto || "Cantiere") + '"? Verranno eliminati anche i sopralluoghi associati (le foto già su Drive restano nel tuo Drive).',
-      "Sì, cancella",
-      function() {
-        dropLocalPhotos(site.sopralluoghi);
-        db.sites = db.sites.filter(function(s) { return s.id !== activeSiteId; });
-        activeSiteId = "";
-        selectedLogId = "";
-        persist();
-        say("Cantiere cancellato.");
-        window.goView("home");
-      }
-    );
+    var site = findById(db.sites, activeSiteId); if (!site) return;
+    askConfirm("Conferma cancellazione cantiere", 'Vuoi davvero cancellare il cantiere "' + (site.oggetto || "Cantiere") + '"? Verranno eliminati anche i sopralluoghi associati (le foto già su Drive restano nel tuo Drive).', "Sì, cancella", function() {
+      dropLocalPhotos(site.sopralluoghi);
+      db.sites = db.sites.filter(function(s) { return s.id !== activeSiteId; });
+      activeSiteId = ""; selectedLogId = ""; persist(); say("Cantiere cancellato."); window.goView("home");
+    });
   };
 
-  /* ================= SCHEDA CANTIERE E SOPRALLUOGHI ================= */
-  function recalcLast(site) {
-    var max = "";
-    (site.sopralluoghi || []).forEach(function(l) { if ((l.data || "") > max) max = l.data; });
-    site.ultimoSopralluogo = max;
-  }
+  function recalcLast(site) { var max = ""; (site.sopralluoghi || []).forEach(function(l) { if ((l.data || "") > max) max = l.data; }); site.ultimoSopralluogo = max; }
 
   function renderSiteDetail() {
-    var site = findById(db.sites, activeSiteId);
-    var bodyEl = $("siteDetailBody"), logsEl = $("siteLogsList"), viewerEl = $("selectedLogViewer");
-    viewerEl.className = "log-viewer-box hide";
-    viewerEl.innerHTML = "";
-    revokeUrls();
-
-    if (!site) {
-      bodyEl.innerHTML = '<p style="margin:0;font-weight:700;">Cantiere non trovato.</p>';
-      logsEl.innerHTML = "";
-      return;
-    }
-
-    var imp = findById(db.imprese, site.impresaId);
-    var adm = findById(db.amministratori, site.amministratoreId);
-    var comm = findById(db.committenti, site.committenteId);
+    var site = findById(db.sites, activeSiteId), bodyEl = $("siteDetailBody"), logsEl = $("siteLogsList"), viewerEl = $("selectedLogViewer");
+    viewerEl.className = "log-viewer-box hide"; viewerEl.innerHTML = ""; revokeUrls();
+    if (!site) { bodyEl.innerHTML = '<p style="margin:0;font-weight:700;">Cantiere non trovato.</p>'; logsEl.innerHTML = ""; return; }
+    var imp = findById(db.imprese, site.impresaId), adm = findById(db.amministratori, site.amministratoreId), comm = findById(db.committenti, site.committenteId);
     var collabNames = [];
-    (site.collaboratoriIds || []).forEach(function(id) {
-      var c = findById(db.collaboratori, id);
-      if (c) collabNames.push(entLabel("Collab", c));
-    });
-
+    (site.collaboratoriIds || []).forEach(function(id) { var c = findById(db.collaboratori, id); if (c) collabNames.push(entLabel("Collab", c)); });
     var titoloTxt = site.titoloEdilizio || "Non indicato";
     if (site.protocollo) titoloTxt += " - Prot. " + site.protocollo;
     if (site.dataProtocollo) titoloTxt += " del " + itDate(site.dataProtocollo);
-
     bodyEl.innerHTML =
       '<div class="detail-hero-role">' + esc(site.mansione || "Incarico tecnico") + '</div>' +
       '<h3 class="detail-hero-title">' + esc(site.oggetto || "Cantiere") + '</h3>' +
@@ -1254,141 +813,73 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
         '<div><span class="detail-item-lbl">Amministratore</span><span class="detail-item-val">' + esc(adm ? entLabel("Admin", adm) : "Non indicato") + '</span></div>' +
         '<div style="grid-column:1 / -1;"><span class="detail-item-lbl">Collaboratori</span><span class="detail-item-val">' + esc(collabNames.length ? collabNames.join(", ") : "Nessuno") + '</span></div>' +
       '</div>';
-
     var logs = site.sopralluoghi.slice().sort(function(a, b) { return (b.data || "").localeCompare(a.data || ""); });
-    if (!logs.length) {
-      logsEl.innerHTML = '<p style="margin:0;font-size:13px;font-weight:700;color:var(--slate-muted);">Nessun sopralluogo registrato in questo cantiere.</p>';
-      return;
-    }
-
+    if (!logs.length) { logsEl.innerHTML = '<p style="margin:0;font-size:13px;font-weight:700;color:var(--slate-muted);">Nessun sopralluogo registrato in questo cantiere.</p>'; return; }
     logsEl.innerHTML = logs.map(function(lg) {
       var firstLine = (lg.testo || "Sopralluogo effettuato").split("\n")[0];
-      return (
-        '<div class="log-list-item" role="button" tabindex="0" onclick="viewLogDetail(\'' + esc(lg.id) + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();viewLogDetail(\'' + esc(lg.id) + '\');}">' +
-          '<div class="log-item-top"><span>Sopralluogo del ' + itDate(lg.data) + '</span><span style="font-size:12px;color:var(--amber);">Apri verbale</span></div>' +
-          '<p class="log-item-preview">' + esc(firstLine) + '</p>' +
-        '</div>'
-      );
+      return '<div class="log-list-item" role="button" tabindex="0" onclick="viewLogDetail(\'' + esc(lg.id) + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();viewLogDetail(\'' + esc(lg.id) + '\');}">' +
+        '<div class="log-item-top"><span>Sopralluogo del ' + itDate(lg.data) + '</span><span style="font-size:12px;color:var(--amber);">Apri verbale</span></div>' +
+        '<p class="log-item-preview">' + esc(firstLine) + '</p></div>';
     }).join("");
-
     if (selectedLogId) window.viewLogDetail(selectedLogId);
   }
 
-  window.closeLogViewer = function() {
-    selectedLogId = "";
-    var viewerEl = $("selectedLogViewer");
-    revokeUrls();
-    viewerEl.className = "log-viewer-box hide";
-    viewerEl.innerHTML = "";
-  };
+  window.closeLogViewer = function() { selectedLogId = ""; var viewerEl = $("selectedLogViewer"); revokeUrls(); viewerEl.className = "log-viewer-box hide"; viewerEl.innerHTML = ""; };
 
   window.viewLogDetail = function(logId) {
     selectedLogId = logId;
-    var site = findById(db.sites, activeSiteId);
-    var viewerEl = $("selectedLogViewer");
+    var site = findById(db.sites, activeSiteId), viewerEl = $("selectedLogViewer");
     if (!site || !viewerEl) return;
     var lg = findById(site.sopralluoghi, logId);
     if (!lg) { viewerEl.className = "log-viewer-box hide"; return; }
-
-    var pres = lg.presenze || {};
-    var presLines = [];
+    var pres = lg.presenze || {}, presLines = [];
     if (pres.rappresentanteImpresa) presLines.push("Rappresentante dell'impresa: " + pres.rappresentanteImpresa);
     if (pres.numeroLavoratori) presLines.push("Numero Lavoratori impresa: " + pres.numeroLavoratori);
-    if (pres.amministratorePresente) {
-      presLines.push("Amministratore: SI" + (pres.amministratoreNomeCognome ? " (" + pres.amministratoreNomeCognome + ")" : ""));
-    } else if (lg.presenze) {
-      presLines.push("Amministratore: NO");
-    }
-    var presHtml = presLines.length
-      ? '<div style="margin-bottom:8px;padding:8px 10px;background:#FFFFFF;border-radius:8px;border:1px solid #FCD34D;font-size:13px;font-weight:700;">Sono presenti:<br>' +
-        presLines.map(function(x) { return "&bull; " + esc(x); }).join("<br>") + '</div>'
-      : "";
-
+    if (pres.amministratorePresente) presLines.push("Amministratore: SI" + (pres.amministratoreNomeCognome ? " (" + pres.amministratoreNomeCognome + ")" : ""));
+    else if (lg.presenze) presLines.push("Amministratore: NO");
+    var presHtml = presLines.length ? '<div style="margin-bottom:8px;padding:8px 10px;background:#FFFFFF;border-radius:8px;border:1px solid #FCD34D;font-size:13px;font-weight:700;">Sono presenti:<br>' + presLines.map(function(x) { return "&bull; " + esc(x); }).join("<br>") + '</div>' : "";
     var invH = (lg.ora ? '<div style="margin-bottom:8px;font-size:13px;font-weight:700;">Orario: inizio ' + esc(lg.ora) + (lg.oraFine ? ' - fine ' + esc(lg.oraFine) : '') + '</div>' : "") + invHtml(lg);
-    var imgsHtml = (Array.isArray(lg.foto) && lg.foto.length)
-      ? '<div class="photo-thumbs">' + lg.foto.map(thumbHtml).join("") + '</div>'
-      : "";
-
+    var imgsHtml = (Array.isArray(lg.foto) && lg.foto.length) ? '<div class="photo-thumbs">' + lg.foto.map(thumbHtml).join("") + '</div>' : "";
     revokeUrls();
     viewerEl.className = "log-viewer-box";
     viewerEl.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
-        '<strong style="font-size:14px;">Verbale del ' + itDate(lg.data) + '</strong>' +
-        '<span class="detail-actions-inline">' +
-          '<button type="button" class="btn-gray" style="padding:5px 10px;font-size:12px;" onclick="printLog(\'' + esc(lg.id) + '\')">Stampa PDF</button>' +
-          '<button type="button" class="btn-gray" style="padding:5px 10px;font-size:12px;" onclick="openMail(\'' + esc(lg.id) + '\')">Invia e-mail</button>' +
-          '<button type="button" class="btn-gray" style="padding:5px 10px;font-size:12px;" onclick="openNewLogForm(\'' + esc(lg.id) + '\')">Modifica</button>' +
-          '<button type="button" class="btn-gray" style="padding:5px 10px;font-size:12px;color:#B91C1C;" onclick="askDeleteLog(\'' + esc(lg.id) + '\')">Elimina</button>' +
-          '<button type="button" class="btn-gray" style="padding:5px 10px;font-size:12px;" onclick="closeLogViewer()">Chiudi</button>' +
-        '</span>' +
-      '</div>' +
-      presHtml + invH +
-      '<p class="log-notes">' + esc(lg.testo || "Sopralluogo effettuato.") + '</p>' +
-      imgsHtml;
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;"><strong style="font-size:14px;">Verbale del ' + itDate(lg.data) + '</strong>' +
+      '<span class="detail-actions-inline"><button type="button" class="btn-gray" style="padding:5px 10px;font-size:12px;" onclick="printLog(\'' + esc(lg.id) + '\')">Stampa PDF</button>' +
+      '<button type="button" class="btn-gray" style="padding:5px 10px;font-size:12px;" onclick="openMail(\'' + esc(lg.id) + '\')">Invia e-mail</button>' +
+      '<button type="button" class="btn-gray" style="padding:5px 10px;font-size:12px;" onclick="openNewLogForm(\'' + esc(lg.id) + '\')">Modifica</button>' +
+      '<button type="button" class="btn-gray" style="padding:5px 10px;font-size:12px;color:#B91C1C;" onclick="askDeleteLog(\'' + esc(lg.id) + '\')">Elimina</button>' +
+      '<button type="button" class="btn-gray" style="padding:5px 10px;font-size:12px;" onclick="closeLogViewer()">Chiudi</button></span></div>' +
+      presHtml + invH + '<p class="log-notes">' + esc(lg.testo || "Sopralluogo effettuato.") + '</p>' + imgsHtml;
     hydrateThumbs(viewerEl);
   };
 
   window.askDeleteLog = function(id) {
-    var site = findById(db.sites, activeSiteId);
-    var lg = site ? findById(site.sopralluoghi, id) : null;
+    var site = findById(db.sites, activeSiteId), lg = site ? findById(site.sopralluoghi, id) : null;
     if (!lg) return;
-    askConfirm(
-      "Elimina sopralluogo",
-      "Vuoi eliminare il sopralluogo del " + itDate(lg.data) + "? Le foto già caricate restano nel tuo Drive.",
-      "Sì, elimina",
-      function() {
-        var oldLogs = site.sopralluoghi.slice(), oldLast = site.ultimoSopralluogo;
-        site.sopralluoghi = site.sopralluoghi.filter(function(l) { return l.id !== id; });
-        recalcLast(site);
-        if (!persist()) { site.sopralluoghi = oldLogs; site.ultimoSopralluogo = oldLast; return; }
-        dropLocalPhotos([lg]);
-        selectedLogId = "";
-        say("Sopralluogo eliminato.");
-        renderSiteDetail();
-      }
-    );
+    askConfirm("Elimina sopralluogo", "Vuoi eliminare il sopralluogo del " + itDate(lg.data) + "? Le foto già caricate restano nel tuo Drive.", "Sì, elimina", function() {
+      var oldLogs = site.sopralluoghi.slice(), oldLast = site.ultimoSopralluogo;
+      site.sopralluoghi = site.sopralluoghi.filter(function(l) { return l.id !== id; });
+      recalcLast(site);
+      if (!persist()) { site.sopralluoghi = oldLogs; site.ultimoSopralluogo = oldLast; return; }
+      dropLocalPhotos([lg]); selectedLogId = ""; say("Sopralluogo eliminato."); renderSiteDetail();
+    });
   };
 
-  /* ---- form sopralluogo ---- */
-  var editingLogId = "";
-  var editFoto = [];
-  var logAdminPresent = false;
-
-  function initWorkersSelect() {
-    var sel = $("logWorkersCount");
-    var opts = ['<option value="">-- Seleziona numero lavoratori (1 - 20) --</option>'];
-    for (var n = 1; n <= 20; n++) opts.push('<option value="' + n + '">' + n + '</option>');
-    sel.innerHTML = opts.join("");
-  }
-
-  window.setLogAdminChoice = function(present) {
-    logAdminPresent = !!present;
-    $("logBtnAdmYes").className = "opt-btn" + (logAdminPresent ? " on" : "");
-    $("logBtnAdmNo").className = "opt-btn" + (!logAdminPresent ? " on" : "");
-    $("logAdminNameBox").className = logAdminPresent ? "sub-panel" : "sub-panel hide";
-    if (!logAdminPresent) $("logAdminName").value = "";
-  };
+  var editingLogId = "", editFoto = [], logAdminPresent = false;
+  function initWorkersSelect() { var sel = $("logWorkersCount"), opts = ['<option value="">-- Seleziona numero lavoratori (1 - 20) --</option>']; for (var n = 1; n <= 20; n++) opts.push('<option value="' + n + '">' + n + '</option>'); sel.innerHTML = opts.join(""); }
+  window.setLogAdminChoice = function(present) { logAdminPresent = !!present; $("logBtnAdmYes").className = "opt-btn" + (logAdminPresent ? " on" : ""); $("logBtnAdmNo").className = "opt-btn" + (!logAdminPresent ? " on" : ""); $("logAdminNameBox").className = logAdminPresent ? "sub-panel" : "sub-panel hide"; if (!logAdminPresent) $("logAdminName").value = ""; };
 
   function renderLogExisting() {
-    var box = $("logExisting");
-    revokeUrls();
+    var box = $("logExisting"); revokeUrls();
     if (!editFoto.length) { box.className = "hide"; box.innerHTML = ""; return; }
     box.className = "fg";
-    box.innerHTML = '<span class="lbl">Foto già salvate</span><div class="photo-thumbs">' +
-      editFoto.map(function(f, i) {
-        return '<span class="thumb-wrap">' + thumbHtml(f) + '<button type="button" class="thumb-x" aria-label="Rimuovi foto" onclick="removeLogPhoto(' + i + ')">&times;</button></span>';
-      }).join("") + '</div>';
+    box.innerHTML = '<span class="lbl">Foto già salvate</span><div class="photo-thumbs">' + editFoto.map(function(f, i) { return '<span class="thumb-wrap">' + thumbHtml(f) + '<button type="button" class="thumb-x" aria-label="Rimuovi foto" onclick="removeLogPhoto(' + i + ')">&times;</button></span>'; }).join("") + '</div>';
     hydrateThumbs(box);
   }
-
-  window.removeLogPhoto = function(i) {
-    editFoto.splice(i, 1);
-    renderLogExisting();
-  };
+  window.removeLogPhoto = function(i) { editFoto.splice(i, 1); renderLogExisting(); };
 
   window.openNewLogForm = function(logId) {
-    var site = findById(db.sites, activeSiteId);
-    if (!site) return;
+    var site = findById(db.sites, activeSiteId); if (!site) return;
     initWorkersSelect();
     var lg = logId ? findById(site.sopralluoghi, logId) : null;
     editingLogId = lg ? lg.id : "";
@@ -1397,175 +888,78 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     $("logDate").value = lg ? (lg.data || todayISO()) : todayISO();
     $("logTime").value = lg ? (lg.ora || "") : (function(d) { return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); })(new Date());
     $("logTimeEnd").value = lg ? (lg.oraFine || "") : "";
-    $("logText").value = lg ? (lg.testo || "") : "";
-    $("logPhotos").value = "";
-    $("logImpRep").value = pr.rappresentanteImpresa || "";
-    $("logWorkersCount").value = pr.numeroLavoratori || "";
-    $("logAdminName").value = pr.amministratoreNomeCognome || "";
+    $("logText").value = lg ? (lg.testo || "") : ""; $("logPhotos").value = "";
+    $("logImpRep").value = pr.rappresentanteImpresa || ""; $("logWorkersCount").value = pr.numeroLavoratori || ""; $("logAdminName").value = pr.amministratoreNomeCognome || "";
     window.setLogAdminChoice(!!pr.amministratorePresente);
     editFoto = (lg && Array.isArray(lg.foto)) ? lg.foto.slice() : [];
-    renderLogExisting();
-    window.goView("new-log");
+    renderLogExisting(); window.goView("new-log");
   };
 
   window.addSiteLog = function() {
-    var site = findById(db.sites, activeSiteId);
-    if (!site) return;
-
-    var dateVal = $("logDate").value || todayISO();
-    var timeVal = $("logTime").value;
-    var timeEnd = $("logTimeEnd").value;
+    var site = findById(db.sites, activeSiteId); if (!site) return;
+    var dateVal = $("logDate").value || todayISO(), timeVal = $("logTime").value, timeEnd = $("logTimeEnd").value;
     if (!timeVal || !timeEnd) { say("Indica l'orario di inizio e di fine sopralluogo."); return; }
-    var textVal = $("logText").value.trim();
-    var impRep = $("logImpRep").value.trim();
-    var workersCount = $("logWorkersCount").value;
-    var admName = logAdminPresent ? $("logAdminName").value.trim() : "";
-    var fileInput = $("logPhotos");
-    var files = (fileInput && fileInput.files) ? Array.prototype.slice.call(fileInput.files) : [];
-
+    var textVal = $("logText").value.trim(), impRep = $("logImpRep").value.trim(), workersCount = $("logWorkersCount").value, admName = logAdminPresent ? $("logAdminName").value.trim() : "";
+    var fileInput = $("logPhotos"), files = (fileInput && fileInput.files) ? Array.prototype.slice.call(fileInput.files) : [];
     var hasPresence = !!(impRep || workersCount || logAdminPresent);
-    if (!textVal && !files.length && !editFoto.length && !hasPresence) {
-      say("Compila almeno un dato di presenza, una nota di verbale o una foto.");
-      return;
-    }
-
-    var isEdit = !!editingLogId;
-    var logId = isEdit ? editingLogId : ("sop-" + Date.now());
-    var oldLog = isEdit ? findById(site.sopralluoghi, logId) : null;
-    var oldFoto = oldLog && Array.isArray(oldLog.foto) ? oldLog.foto.slice() : [];
-    var fotoList = editFoto.slice();
-    var recs = [];
-    var stamp = Date.now();
-
-    // le foto originali (nessuna ricompressione) vanno in IndexedDB, in ordine di selezione, e poi su Drive
+    if (!textVal && !files.length && !editFoto.length && !hasPresence) { say("Compila almeno un dato di presenza, una nota di verbale o una foto."); return; }
+    var isEdit = !!editingLogId, logId = isEdit ? editingLogId : ("sop-" + Date.now());
+    var oldLog = isEdit ? findById(site.sopralluoghi, logId) : null, oldFoto = oldLog && Array.isArray(oldLog.foto) ? oldLog.foto.slice() : [];
+    var fotoList = editFoto.slice(), recs = [], stamp = Date.now();
     files.forEach(function(file, i) {
-      var fid = "f-" + stamp + "-" + i;
-      var nome = file.name || ("foto-" + (i + 1) + ".jpg");
-      var mime = file.type || "image/jpeg";
+      var fid = "f-" + stamp + "-" + i, nome = file.name || ("foto-" + (i + 1) + ".jpg"), mime = file.type || "image/jpeg";
       fotoList.push({ id: fid, nome: nome, mime: mime, driveId: "" });
       recs.push({ id: fid, blob: file, nome: nome, mime: mime, siteId: site.id, logId: logId, cantiere: folderName(site), sub: dateVal, ts: stamp });
     });
-
     function cleanupRecs() { recs.forEach(function(r) { idbDelSafe(r.id); pdfDelSafe(r.id); }); }
-
     function commit() {
-      var entry = {
-        id: logId, data: dateVal, ora: timeVal, oraFine: timeEnd, testo: textVal, foto: fotoList,
-        presenze: {
-          rappresentanteImpresa: impRep,
-          numeroLavoratori: workersCount,
-          amministratorePresente: logAdminPresent,
-          amministratoreNomeCognome: admName
-        }
-      };
+      var entry = { id: logId, data: dateVal, ora: timeVal, oraFine: timeEnd, testo: textVal, foto: fotoList, presenze: { rappresentanteImpresa: impRep, numeroLavoratori: workersCount, amministratorePresente: logAdminPresent, amministratoreNomeCognome: admName } };
       if (oldLog && oldLog.invii) entry.invii = oldLog.invii;
       var backup = site.sopralluoghi.slice(), oldLast = site.ultimoSopralluogo;
-      if (isEdit) {
-        site.sopralluoghi = site.sopralluoghi.map(function(l) { return l.id === logId ? entry : l; });
-      } else {
-        site.sopralluoghi.push(entry);
-      }
+      if (isEdit) site.sopralluoghi = site.sopralluoghi.map(function(l) { return l.id === logId ? entry : l; });
+      else site.sopralluoghi.push(entry);
       recalcLast(site);
-      if (!persist()) {
-        site.sopralluoghi = backup;
-        site.ultimoSopralluogo = oldLast;
-        cleanupRecs();
-        return;
-      }
-      // foto tolte dal sopralluogo: elimino le copie locali non ancora caricate
-      oldFoto.forEach(function(f) {
-        if (f && typeof f === "object" && !findById(fotoList, f.id)) { idbDelSafe(f.id); pdfDelSafe(f.id); }
-      });
-      selectedLogId = logId;
-      editingLogId = "";
-      say("Sopralluogo salvato nel registro.");
-      window.goView("site-detail");
-      processQueue();
+      if (!persist()) { site.sopralluoghi = backup; site.ultimoSopralluogo = oldLast; cleanupRecs(); return; }
+      oldFoto.forEach(function(f) { if (f && typeof f === "object" && !findById(fotoList, f.id)) { idbDelSafe(f.id); pdfDelSafe(f.id); } });
+      selectedLogId = logId; editingLogId = ""; say("Sopralluogo salvato nel registro."); window.goView("site-detail"); processQueue();
     }
-
-    Promise.all(recs.map(idbPut)).then(function() {
-      return seq(recs, function(r) {
-        return toJpeg(r.blob, 1600, 0.82).then(function(j) { return pdfPut({ id: r.id, jpg: j.bytes, w: j.w, h: j.h }); }).catch(function() {});
-      });
-    }).then(commit, function() {
-      cleanupRecs();
-      say("Impossibile salvare le foto sul dispositivo (memoria piena o non disponibile). Sopralluogo NON salvato.");
-    });
+    Promise.all(recs.map(idbPut)).then(function() { return seq(recs, function(r) { return toJpeg(r.blob, 1600, 0.82).then(function(j) { return pdfPut({ id: r.id, jpg: j.bytes, w: j.w, h: j.h }); }).catch(function() {}); }); }).then(commit, function() { cleanupRecs(); say("Impossibile salvare le foto sul dispositivo (memoria piena o non disponibile). Sopralluogo NON salvato."); });
   };
 
-  /* ================= ARCHIVIO CONDIVISO ================= */
-  var ARCH = [
-    ["Committenti", "committente", "committenti"],
-    ["Imprese", "impresa", "imprese"],
-    ["Collaboratori", "collaboratore", "collaboratori"],
-    ["Amministratori", "amministratore", "amministratori"]
-  ];
-
-  function archSub(kind, r) {
-    var parts = [];
-    if ((kind === "committente" || kind === "impresa") && r.tipo) parts.push(r.tipo);
-    if (kind === "collaboratore" && r.albo && r.num) parts.push("Ordine " + r.albo + " n. " + r.num);
-    var c = r.pec || r.mail || r.tel;
-    if (c) parts.push(c);
-    return parts.join(" · ");
-  }
+  var ARCH = [["Committenti", "committente", "committenti"], ["Imprese", "impresa", "imprese"], ["Collaboratori", "collaboratore", "collaboratori"], ["Amministratori", "amministratore", "amministratori"]];
+  function archSub(kind, r) { var parts = []; if ((kind === "committente" || kind === "impresa") && r.tipo) parts.push(r.tipo); if (kind === "collaboratore" && r.albo && r.num) parts.push("Ordine " + r.albo + " n. " + r.num); var c = r.pec || r.mail || r.tel; if (c) parts.push(c); return parts.join(" · "); }
 
   function renderArchive() {
     $("archiveBody").innerHTML = ARCH.map(function(sec) {
       var key = KIND_KEY[sec[1]], arr = db[sec[2]];
       var rows = arr.length ? arr.map(function(r) {
         var sub = archSub(sec[1], r);
-        return '<div class="arch-item"><div><div class="arch-name">' + esc(entLabel(key, r) || "(senza nome)") + '</div>' +
-          (sub ? '<div class="arch-sub">' + esc(sub) + '</div>' : '') + '</div>' +
-          '<div class="arch-btns">' +
-            '<button type="button" class="btn-gray" onclick="openEntity(\'' + sec[1] + '\',\'archive\',\'' + esc(r.id) + '\')">Modifica</button>' +
-            '<button type="button" class="btn-gray" style="color:#B91C1C;" onclick="askDeleteEntity(\'' + sec[1] + '\',\'' + esc(r.id) + '\')">Elimina</button>' +
-          '</div></div>';
+        return '<div class="arch-item"><div><div class="arch-name">' + esc(entLabel(key, r) || "(senza nome)") + '</div>' + (sub ? '<div class="arch-sub">' + esc(sub) + '</div>' : '') + '</div>' +
+          '<div class="arch-btns"><button type="button" class="btn-gray" onclick="openEntity(\'' + sec[1] + '\',\'archive\',\'' + esc(r.id) + '\')">Modifica</button>' +
+          '<button type="button" class="btn-gray" style="color:#B91C1C;" onclick="askDeleteEntity(\'' + sec[1] + '\',\'' + esc(r.id) + '\')">Elimina</button></div></div>';
       }).join("") : '<p style="margin:0;font-size:13px;font-weight:700;color:var(--slate-muted);">Nessun elemento.</p>';
       return '<div class="arch-sec"><h3>' + sec[0] + ' (' + arr.length + ')</h3>' + rows + '</div>';
     }).join("");
   }
 
   window.askDeleteEntity = function(kind, id) {
-    var arrName = KEYS[KIND_KEY[kind]].arr;
-    var rec = findById(db[arrName], id);
-    if (!rec) return;
-    var used = db.sites.filter(function(s) {
-      if (kind === "impresa") return s.impresaId === id;
-      if (kind === "amministratore") return s.amministratoreId === id;
-      if (kind === "committente") return s.committenteId === id;
-      return (s.collaboratoriIds || []).indexOf(id) !== -1;
-    }).length;
-    askConfirm(
-      "Elimina dall'archivio",
-      'Vuoi eliminare "' + entLabel(KIND_KEY[kind], rec) + '"?' + (used ? " È collegato a " + used + " cantiere/i: il collegamento verrà rimosso." : ""),
-      "Sì, elimina",
-      function() {
-        db[arrName] = db[arrName].filter(function(x) { return x.id !== id; });
-        db.sites.forEach(function(s) {
-          if (kind === "impresa" && s.impresaId === id) s.impresaId = "";
-          if (kind === "amministratore" && s.amministratoreId === id) s.amministratoreId = "";
-          if (kind === "committente" && s.committenteId === id) s.committenteId = "";
-          if (kind === "collaboratore") s.collaboratoriIds = (s.collaboratoriIds || []).filter(function(x) { return x !== id; });
-        });
-        if (kind === "amministratore") {
-          db.committenti.forEach(function(c) { if (c.amministratoreId === id) c.amministratoreId = ""; });
-        }
-        persist();
-        renderArchive();
-        say("Elemento eliminato.");
-      }
-    );
+    var arrName = KEYS[KIND_KEY[kind]].arr, rec = findById(db[arrName], id); if (!rec) return;
+    var used = db.sites.filter(function(s) { if (kind === "impresa") return s.impresaId === id; if (kind === "amministratore") return s.amministratoreId === id; if (kind === "committente") return s.committenteId === id; return (s.collaboratoriIds || []).indexOf(id) !== -1; }).length;
+    askConfirm("Elimina dall'archivio", 'Vuoi eliminare "' + entLabel(KIND_KEY[kind], rec) + '"?' + (used ? " È collegato a " + used + " cantiere/i: il collegamento verrà rimosso." : ""), "Sì, elimina", function() {
+      db[arrName] = db[arrName].filter(function(x) { return x.id !== id; });
+      db.sites.forEach(function(s) {
+        if (kind === "impresa" && s.impresaId === id) s.impresaId = ""; if (kind === "amministratore" && s.amministratoreId === id) s.amministratoreId = "";
+        if (kind === "committente" && s.committenteId === id) s.committenteId = ""; if (kind === "collaboratore") s.collaboratoriIds = (s.collaboratoriIds || []).filter(function(x) { return x !== id; });
+      });
+      if (kind === "amministratore") db.committenti.forEach(function(c) { if (c.amministratoreId === id) c.amministratoreId = ""; });
+      persist(); renderArchive(); say("Elemento eliminato.");
+    });
   };
 
-  /* ================= SCHEDE ARCHIVIO (aggiungi / modifica) ================= */
   var ENT = {
-    impresa: { arr: "imprese", pfx: "i-", box: "entImpresa", heads: ["Nuova Impresa", "Modifica Impresa"],
-      ids: { ragione: "iRagione", tipo: "iTipo", ind: "iInd", citta: "iCit", prov: "iProv", cap: "iCap", pec: "iPec", mail: "iMail", tel: "iTel" } },
-    collaboratore: { arr: "collaboratori", pfx: "c-", box: "entCollaboratore", heads: ["Nuovo Collaboratore", "Modifica Collaboratore"],
-      ids: { titolo: "cTitolo", nome: "cNome", cognome: "cCognome", albo: "cAlbo", num: "cNum", ind: "cInd", citta: "cCit", prov: "cProv", cap: "cCap", pec: "cPec", mail: "cMail", tel: "cTel" } },
-    amministratore: { arr: "amministratori", pfx: "a-", box: "entAmministratore", heads: ["Nuovo Amministratore", "Modifica Amministratore"],
-      ids: { nome: "aNome", cognome: "aCognome", pec: "aPec", mail: "aMail", tel: "aTel" } },
+    impresa: { arr: "imprese", pfx: "i-", box: "entImpresa", heads: ["Nuova Impresa", "Modifica Impresa"], ids: { ragione: "iRagione", tipo: "iTipo", ind: "iInd", citta: "iCit", prov: "iProv", cap: "iCap", pec: "iPec", mail: "iMail", tel: "iTel" } },
+    collaboratore: { arr: "collaboratori", pfx: "c-", box: "entCollaboratore", heads: ["Nuovo Collaboratore", "Modifica Collaboratore"], ids: { titolo: "cTitolo", nome: "cNome", cognome: "cCognome", albo: "cAlbo", num: "cNum", ind: "cInd", citta: "cCit", prov: "cProv", cap: "cCap", pec: "cPec", mail: "cMail", tel: "cTel" } },
+    amministratore: { arr: "amministratori", pfx: "a-", box: "entAmministratore", heads: ["Nuovo Amministratore", "Modifica Amministratore"], ids: { nome: "aNome", cognome: "aCognome", pec: "aPec", mail: "aMail", tel: "aTel" } },
     committente: { arr: "committenti", pfx: "m-", box: "entCommittente", heads: ["Nuovo Committente", "Modifica Committente"], ids: {} }
   };
   var COMM_IDS = {
@@ -1574,179 +968,78 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     "Società": { ragione: "sRagione", tipoSoc: "sTipo", ind: "sInd", citta: "sCit", prov: "sProv", cap: "sCap", pec: "sPec", mail: "sMail", tel: "sTel" }
   };
 
-  var entityHostView = "new";   // "new" | "edit": form cantiere di provenienza
-  var returnAfterEntity = "new"; // "new" | "edit" | "archive" | "committente"
-  var editingEntityId = "";
-  var commPre = "";
-  var commCtx = { backTo: "new", editId: "" };
+  var entityHostView = "new", returnAfterEntity = "new", editingEntityId = "", commPre = "", commCtx = { backTo: "new", editId: "" };
 
-  function readFields(map) {
-    var o = {};
-    for (var k in map) {
-      var el = $(map[k]);
-      var v = el ? el.value.trim() : "";
-      if (k === "prov" || k === "cf") v = v.toUpperCase();
-      o[k] = v;
-    }
-    return o;
-  }
-
-  function writeFields(map, rec) {
-    for (var k in map) {
-      var el = $(map[k]);
-      if (el) el.value = (rec && rec[k]) || "";
-    }
-  }
-
-  function clearEntityForms() {
-    var maps = [ENT.impresa.ids, ENT.collaboratore.ids, ENT.amministratore.ids, COMM_IDS["Privato"], COMM_IDS["Condominio"], COMM_IDS["Società"]];
-    maps.forEach(function(map) {
-      for (var k in map) { var el = $(map[k]); if (el) el.value = ""; }
-    });
-  }
+  function readFields(map) { var o = {}; for (var k in map) { var el = $(map[k]), v = el ? el.value.trim() : ""; if (k === "prov" || k === "cf") v = v.toUpperCase(); o[k] = v; } return o; }
+  function writeFields(map, rec) { for (var k in map) { var el = $(map[k]); if (el) el.value = (rec && rec[k]) || ""; } }
+  function clearEntityForms() { [ENT.impresa.ids, ENT.collaboratore.ids, ENT.amministratore.ids, COMM_IDS["Privato"], COMM_IDS["Condominio"], COMM_IDS["Società"]].forEach(function(map) { for (var k in map) { var el = $(map[k]); if (el) el.value = ""; } }); }
 
   window.pickCommPre = function(type) {
-    commPre = type;
-    $("prePriv").className = "opt-btn" + (type === "Privato" ? " on-amber" : "");
-    $("preCond").className = "opt-btn" + (type === "Condominio" ? " on-amber" : "");
-    $("preSoc").className = "opt-btn" + (type === "Società" ? " on-amber" : "");
-    $("subPriv").className = type === "Privato" ? "sub-panel" : "sub-panel hide";
-    $("subCond").className = type === "Condominio" ? "sub-panel" : "sub-panel hide";
-    $("subSoc").className = type === "Società" ? "sub-panel" : "sub-panel hide";
+    commPre = type; $("prePriv").className = "opt-btn" + (type === "Privato" ? " on-amber" : ""); $("preCond").className = "opt-btn" + (type === "Condominio" ? " on-amber" : ""); $("preSoc").className = "opt-btn" + (type === "Società" ? " on-amber" : "");
+    $("subPriv").className = type === "Privato" ? "sub-panel" : "sub-panel hide"; $("subCond").className = type === "Condominio" ? "sub-panel" : "sub-panel hide"; $("subSoc").className = type === "Società" ? "sub-panel" : "sub-panel hide";
   };
 
   window.openEntity = function(kind, backTo, editId, keep) {
     if (backTo === "new" || backTo === "edit") entityHostView = backTo;
-    returnAfterEntity = backTo;
-    editingEntityId = editId || "";
+    returnAfterEntity = backTo; editingEntityId = editId || "";
     if (kind === "committente" && !keep) commCtx = { backTo: backTo, editId: editId || "" };
-
-    var cfg = ENT[kind];
-    $("entityHeading").textContent = cfg.heads[editId ? 1 : 0];
+    var cfg = ENT[kind]; $("entityHeading").textContent = cfg.heads[editId ? 1 : 0];
     for (var k in ENT) $(ENT[k].box).className = (k === kind) ? "" : "hide";
-
     var rec = editId ? findById(db[cfg.arr], editId) : null;
-    if (!keep) {
-      clearEntityForms();
-      if (kind === "committente") {
-        condAdminId = rec ? (rec.amministratoreId || "") : "";
-        window.pickCommPre("");
-      }
-    }
+    if (!keep) { clearEntityForms(); if (kind === "committente") { condAdminId = rec ? (rec.amministratoreId || "") : ""; window.pickCommPre(""); } }
     if (kind === "committente") fillKAdmin();
-    if (!keep && rec) {
-      if (kind === "committente") {
-        window.pickCommPre(rec.tipo || "Privato");
-        writeFields(COMM_IDS[commPre], rec);
-      } else {
-        writeFields(cfg.ids, rec);
-      }
-    }
+    if (!keep && rec) { if (kind === "committente") { window.pickCommPre(rec.tipo || "Privato"); writeFields(COMM_IDS[commPre], rec); } else writeFields(cfg.ids, rec); }
     $("preRow").className = editId ? "hide" : "fg";
     window.goView("entity");
   };
 
   window.backFromEntity = function() {
     editingEntityId = "";
-    if (returnAfterEntity === "committente") {
-      window.openEntity("committente", commCtx.backTo, commCtx.editId, true);
-      return;
-    }
-    clearEntityForms();
-    window.pickCommPre("");
+    if (returnAfterEntity === "committente") { window.openEntity("committente", commCtx.backTo, commCtx.editId, true); return; }
+    clearEntityForms(); window.pickCommPre("");
     if (returnAfterEntity === "archive") { window.goView("archive"); return; }
-    fillSelects(entityHostView);
-    window.goView(viewOf(entityHostView));
+    fillSelects(entityHostView); window.goView(viewOf(entityHostView));
   };
 
   function storeEntity(arrName, pfx, data) {
     var item;
-    if (editingEntityId) {
-      item = findById(db[arrName], editingEntityId);
-      if (item) { for (var k in data) item[k] = data[k]; return item; }
-    }
-    item = data;
-    item.id = pfx + Date.now();
-    db[arrName].push(item);
-    return item;
+    if (editingEntityId) { item = findById(db[arrName], editingEntityId); if (item) { for (var k in data) item[k] = data[k]; return item; } }
+    item = data; item.id = pfx + Date.now(); db[arrName].push(item); return item;
   }
 
   function afterEntity(kind, item, wasEdit) {
-    clearEntityForms();
-    editingEntityId = "";
-    if (kind === "committente") window.pickCommPre("");
-    if (wasEdit) {
-      say("Modifiche salvate.");
-      window.goView("archive");
-      return;
-    }
-    if (kind === "amministratore" && returnAfterEntity === "committente") {
-      condAdminId = item.id; // solo per il condominio: non diventa amministratore del cantiere
-      say("Amministratore salvato nell'archivio condiviso.");
-      window.backFromEntity();
-      return;
-    }
+    clearEntityForms(); editingEntityId = ""; if (kind === "committente") window.pickCommPre("");
+    if (wasEdit) { say("Modifiche salvate."); window.goView("archive"); return; }
+    if (kind === "amministratore" && returnAfterEntity === "committente") { condAdminId = item.id; say("Amministratore salvato nell'archivio condiviso."); window.backFromEntity(); return; }
     var key = KIND_KEY[kind], st = ST[entityHostView];
-    if (key === "Collab") {
-      if (st.collab.indexOf(item.id) === -1) st.collab.push(item.id);
-      st.collabOn = true;
-      applyCollabToggle(entityHostView);
-    } else {
-      st[key] = item.id;
-      if (key === "Comm") st.commText = "";
-    }
-    say("Elemento salvato nell'archivio condiviso.");
-    fillSelects(entityHostView);
-    window.goView(viewOf(entityHostView));
+    if (key === "Collab") { if (st.collab.indexOf(item.id) === -1) st.collab.push(item.id); st.collabOn = true; applyCollabToggle(entityHostView); }
+    else { st[key] = item.id; if (key === "Comm") st.commText = ""; }
+    say("Elemento salvato nell'archivio condiviso."); fillSelects(entityHostView); window.goView(viewOf(entityHostView));
   }
 
   window.saveEntity = function(kind) {
-    var cfg = ENT[kind];
-    var data = readFields(cfg.ids);
-    var ok = kind === "impresa" ? data.ragione : (data.nome || data.cognome);
+    var cfg = ENT[kind], data = readFields(cfg.ids), ok = kind === "impresa" ? data.ragione : (data.nome || data.cognome);
     if (!ok) { say(kind === "impresa" ? "Inserisci la ragione sociale." : "Inserisci nome o cognome."); return; }
-    var wasEdit = !!editingEntityId;
-    var item = storeEntity(cfg.arr, cfg.pfx, data);
-    persist();
-    afterEntity(kind, item, wasEdit);
+    var wasEdit = !!editingEntityId, item = storeEntity(cfg.arr, cfg.pfx, data);
+    persist(); afterEntity(kind, item, wasEdit);
   };
 
   window.saveCommittente = function() {
     if (!commPre) { say("Scegli prima Privato, Condominio o Società."); return; }
-    var data = readFields(COMM_IDS[commPre]);
-    var label;
-    if (commPre === "Privato") {
-      if (!data.nome && !data.cognome) { say("Inserisci nome o cognome."); return; }
-      label = (data.nome + " " + data.cognome).trim();
-    } else if (commPre === "Condominio") {
-      if (!data.nomeCondominio) { say("Inserisci il nome del condominio."); return; }
-      label = data.nomeCondominio;
-    } else {
-      if (!data.ragione) { say("Inserisci la ragione sociale."); return; }
-      label = data.ragione;
-    }
-    data.tipo = commPre;
-    data.label = label;
-    var wasEdit = !!editingEntityId;
-    var item = storeEntity("committenti", "m-", data);
-    persist();
-    afterEntity("committente", item, wasEdit);
+    var data = readFields(COMM_IDS[commPre]), label;
+    if (commPre === "Privato") { if (!data.nome && !data.cognome) { say("Inserisci nome o cognome."); return; } label = (data.nome + " " + data.cognome).trim(); }
+    else if (commPre === "Condominio") { if (!data.nomeCondominio) { say("Inserisci il nome del condominio."); return; } label = data.nomeCondominio; }
+    else { if (!data.ragione) { say("Inserisci la ragione sociale."); return; } label = data.ragione; }
+    data.tipo = commPre; data.label = label;
+    var wasEdit = !!editingEntityId, item = storeEntity("committenti", "m-", data);
+    persist(); afterEntity("committente", item, wasEdit);
   };
 
-  /* ================= VERBALE PDF E INVIO E-MAIL ================= */
   var SIGN = "Ing. Giovanni Costantini";
   //PDF_BEGIN
   var WR = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,278,222,556,333,1000,556,556,333,1000,667,333,1000,278,611,278,278,222,222,333,333,350,556,1000,333,1000,500,333,944,278,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500], WB = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,556,278,278,556,500,1000,556,556,333,1000,667,333,1000,278,611,278,278,278,278,500,500,350,556,1000,333,1000,556,333,944,278,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556];
   var CPX = { 8217: 146, 8216: 145, 8220: 147, 8221: 148, 8211: 150, 8212: 151, 8364: 128, 8226: 149, 8230: 133 };
-  function enc(s) {
-    var o = [], i, c; s = String(s == null ? "" : s);
-    for (i = 0; i < s.length; i++) {
-      c = s.charCodeAt(i);
-      if (c === 160) c = 32; else if (CPX[c]) c = CPX[c]; else if (c > 255 || c < 32) c = 63;
-      o.push(c);
-    }
-    return o;
-  }
+  function enc(s) { var o = [], i, c; s = String(s == null ? "" : s); for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); if (c === 160) c = 32; else if (CPX[c]) c = CPX[c]; else if (c > 255 || c < 32) c = 63; o.push(c); } return o; }
   function tw(s, b, sz) { var W = b ? WB : WR, t = 0, a = enc(s); for (var i = 0; i < a.length; i++) t += (W[a[i] - 32] || 278); return t * sz / 1000; }
   function wrap(t, b, sz, mw) {
     var out = [];
@@ -1845,10 +1138,7 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
   }
   //PDF_END
 
-  function seq(list, fn) {
-    var out = [];
-    return list.reduce(function(p, x, i) { return p.then(function() { return fn(x, i); }).then(function(r) { out.push(r); }); }, Promise.resolve()).then(function() { return out; });
-  }
+  function seq(list, fn) { var out = []; return list.reduce(function(p, x, i) { return p.then(function() { return fn(x, i); }).then(function(r) { out.push(r); }); }, Promise.resolve()).then(function() { return out; }); }
 
   function toJpeg(src, max, q) {
     return new Promise(function(res, rej) {
@@ -2047,7 +1337,6 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     }).join("<br>") + '</div>';
   }
 
-  /* ---- Archivio: accesso e ritorno dal punto di partenza ---- */
   var ARCH_BACK = { "home": "Torna alla Home", "site-detail": "Torna al cantiere", "new-log": "Torna al cantiere", "new-site": "Torna al nuovo cantiere", "edit-site": "Torna alla modifica cantiere" };
   window.openArchive = function() {
     if (curView !== "archive" && curView !== "entity") archiveFrom = ARCH_BACK[curView] ? curView : "home";
@@ -2068,81 +1357,59 @@ input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-
     window.goView(f);
   };
 
-  /* ---- Collegamento Drive impostato dall'app (URL e chiave non stanno nel file) ---- */
   window.configDrive = function() {
-    var u = prompt("URL dell'app web Apps Script (termina con /exec). Lascia vuoto per scollegare Drive.", DRIVE_SCRIPT_URL);
+    var u = prompt("URL dell'app web Apps Script (termina con /exec). Lascia vuoto per usare quello predefinito.", DRIVE_SCRIPT_URL);
     if (u === null) return;
-    var k = u.trim() ? prompt("Chiave segreta (la stessa dello script):", DRIVE_SECRET) : "";
+    var k = prompt("Password / Chiave segreta (la stessa dello script):", DRIVE_SECRET);
     if (k === null) return;
-    try { localStorage.setItem("sc_drive_url", u.trim()); localStorage.setItem("sc_drive_key", k.trim()); } catch (e) { say("Impossibile salvare le impostazioni."); return; }
+    try {
+      localStorage.setItem("sc_drive_url", u.trim() || DEFAULT_DRIVE_URL);
+      localStorage.setItem("sc_drive_key", k.trim());
+    } catch (e) { say("Impossibile salvare le impostazioni."); return; }
     location.reload();
   };
   window.driveBadgeClick = function() { if (!DRIVE_SCRIPT_URL) window.configDrive(); else window.checkDriveConnection(); };
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function() {});
 
-  /* ================= BACKUP ================= */
   window.exportBackup = function() {
     var payload = { app: "diario-cantiere", versione: 2, esportato: new Date().toISOString(), dati: db };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
-    a.href = url;
-    a.download = "diario-cantiere-backup-" + todayISO() + ".json";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    a.href = url; a.download = "diario-cantiere-backup-" + todayISO() + ".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
     say("Backup esportato. Le foto sono su Drive; quelle ancora in coda restano solo su questo dispositivo.");
   };
 
   window.restoreBackup = function(input) {
-    var f = input.files && input.files[0];
-    input.value = "";
-    if (!f) return;
+    var f = input.files && input.files[0]; input.value = ""; if (!f) return;
     var r = new FileReader();
     r.onload = function() {
       var d;
-      try {
-        var o = JSON.parse(r.result);
-        d = (o && o.dati) ? o.dati : o;
-        if (!d || !Array.isArray(d.sites)) throw new Error("formato");
-      } catch (e) {
-        say("File di backup non valido.");
-        return;
-      }
+      try { var o = JSON.parse(r.result); d = (o && o.dati) ? o.dati : o; if (!d || !Array.isArray(d.sites)) throw new Error("formato"); }
+      catch (e) { say("File di backup non valido."); return; }
       askConfirm("Ripristina backup", "Il ripristino sostituirà tutti i dati attuali con quelli del file. Continuare?", "Sì, ripristina", function() {
-        var old = db;
-        db = d;
-        normalizeDb();
+        var old = db; db = d; normalizeDb();
         if (!persist()) { db = old; return; }
-        ST["new"] = newState();
-        ST["edit"] = newState();
-        activeSiteId = "";
-        selectedLogId = "";
-        say("Backup ripristinato.");
-        window.goView("home");
+        ST["new"] = newState(); ST["edit"] = newState(); activeSiteId = ""; selectedLogId = "";
+        say("Backup ripristinato."); window.goView("home");
       });
     };
     r.readAsText(f);
   };
 
-  /* ================= AVVIO ================= */
   $("newSiteFields").innerHTML = siteFormHtml("new");
   $("editSiteFields").innerHTML = siteFormHtml("edit");
-  setForm("new", null);
-  setForm("edit", null);
-  fillKAdmin();
-  initWorkersSelect();
-  window.paintSites();
+  setForm("new", null); setForm("edit", null); fillKAdmin(); initWorkersSelect(); window.paintSites();
 
-  try {
-    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
-  } catch (e) {}
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 
   window.addEventListener("online", function() { window.checkDriveConnection(true); });
   window.addEventListener("offline", function() { setDriveBadge(false, "Drive: Offline"); });
   setInterval(function() { if (DRIVE_SCRIPT_URL) processQueue(); }, 60000);
   window.checkDriveConnection(true);
+  syncLoadDbFromDrive(true);
 })();
 </script>
 </body>
