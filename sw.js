@@ -1,42 +1,20 @@
-const CACHE_NAME = 'sc-rilievo-v4';
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png'
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
-  );
+var C = "sc-diario-v3";
+var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+self.addEventListener("install", function(e) {
+  e.waitUntil(caches.open(C).then(function(c) { return c.addAll(FILES); }).then(function() { return self.skipWaiting(); }));
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+self.addEventListener("activate", function(e) {
+  e.waitUntil(caches.keys().then(function(k) { return Promise.all(k.filter(function(n) { return n !== C; }).map(function(n) { return caches.delete(n); })); }).then(function() { return self.clients.claim(); }));
 });
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  // Network-first so GitHub Pages updates propagate immediately, with offline cache fallback
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+/* Prima la rete (3 secondi al massimo, così si prende sempre l'ultima versione), poi la copia salvata: l'app si apre anche senza segnale. */
+self.addEventListener("fetch", function(e) {
+  var r = e.request;
+  if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
+  e.respondWith(
+    Promise.race([fetch(r), new Promise(function(_, rej) { setTimeout(rej, 3000); })]).then(function(res) {
+      var cp = res.clone(); caches.open(C).then(function(c) { c.put(r, cp); }); return res;
+    }).catch(function() {
+      return caches.match(r, { ignoreSearch: true }).then(function(m) { return m || caches.match("./index.html"); });
+    })
   );
 });
